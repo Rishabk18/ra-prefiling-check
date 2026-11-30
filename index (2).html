@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RA Pre-Filing Check: Slice of Day Demo | Rishab Kumar</title>
+<meta name="description" content="Interactive Resource Adequacy pre-filing check: data validation, Slice of Day hourly test, and least-cost gap closing. Mock data.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6F9; --surface:#FFFFFF; --ink:#0B2340; --muted:#4F6278; --line:#D5DEE8;
+  --accent:#0067B1; --accent-ink:#FFFFFF; --navy:#07294D; --gold:#F5A800; --gold-ink:#07294D; --ok:#1E7A55; --ok-bg:#E3F2EA; --bad:#B8392B; --bad-bg:#F8E6E3;
+  --warn:#9A6A00; --warn-bg:#FBF1D6;
+  --nuclear:#6B5CA5; --hydro:#2F78B5; --gas:#8A949C; --solar:#F5C542; --wind:#6FB3A8;
+  --storage:#1E8A73; --import:#4E6286; --dr:#A23B5C;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1726; --surface:#11233A; --ink:#E7EEF6; --muted:#9FB2C8; --line:#24405F;
+    --accent:#5AA9E6; --accent-ink:#06182B; --navy:#051B33; --gold:#F5B21E; --gold-ink:#06182B; --ok:#5CC495; --ok-bg:#16302A; --bad:#F07A6A; --bad-bg:#3A1F1C;
+    --warn:#E6B94A; --warn-bg:#352B14;
+    --nuclear:#9C8FD6; --hydro:#5FA2DA; --gas:#A3ADB5; --solar:#F0BC45; --wind:#86C9BE;
+    --storage:#3FB596; --import:#8197C2; --dr:#D46A8C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1726; --surface:#11233A; --ink:#E7EEF6; --muted:#9FB2C8; --line:#24405F;
+  --accent:#5AA9E6; --accent-ink:#06182B; --navy:#051B33; --gold:#F5B21E; --gold-ink:#06182B; --ok:#5CC495; --ok-bg:#16302A; --bad:#F07A6A; --bad-bg:#3A1F1C;
+  --warn:#E6B94A; --warn-bg:#352B14;
+  --nuclear:#9C8FD6; --hydro:#5FA2DA; --gas:#A3ADB5; --solar:#F0BC45; --wind:#86C9BE;
+  --storage:#3FB596; --import:#8197C2; --dr:#D46A8C;
+  color-scheme: dark;
+}
+:root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+html{ scroll-padding-top:env(safe-area-inset-top,0px); }
+*,*::before,*::after{ box-sizing:inherit; }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size:16px; line-height:1.5; font-variant-numeric: tabular-nums;
+}
+.wrap{ max-width:1080px; margin:0 auto; padding:8px 20px 20px; }
+body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--navy); }
+.topbar{ background:var(--navy); color:#fff; border-bottom:4px solid var(--gold); }
+.topbar .in{ max-width:1080px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.brand{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem; }
+.bolt{ width:30px; height:30px; border-radius:50%; background:var(--gold); display:grid; place-items:center; }
+.topbar a{ color:#fff; text-decoration:none; font-size:.9rem; opacity:.9; }
+.topbar a:hover{ opacity:1; text-decoration:underline; }
+.topbar nav{ display:flex; gap:18px; flex-wrap:wrap; }
+.hero{ background:linear-gradient(180deg, var(--navy) 0%, #0B3B6E 100%); color:#fff; }
+.hero .in{ max-width:1080px; margin:0 auto; padding:34px 20px 38px; }
+.hero h1{ font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.12; margin:0 0 10px; font-weight:800; letter-spacing:-0.01em; max-width:22ch; }
+.hero p{ margin:0; color:#D4E2F1; max-width:66ch; }
+.hero .meta{ margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; }
+.hero .chip{ background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); color:#fff; padding:4px 12px; border-radius:999px; font-size:.84rem; }
+.hero .chip.gold{ background:var(--gold); color:var(--gold-ink); border-color:var(--gold); font-weight:700; }
+.sitefoot{ background:var(--navy); color:#C9D7E6; margin-top:36px; border-top:4px solid var(--gold); }
+.sitefoot .in{ max-width:1080px; margin:0 auto; padding:22px 20px; font-size:.85rem; display:grid; gap:8px; }
+.sitefoot a{ color:#fff; }
+header h1{ font-size:clamp(1.6rem, 3.4vw, 2.25rem); line-height:1.15; margin:0 0 6px; font-weight:800; letter-spacing:-0.01em; }
+header p{ margin:0; color:var(--muted); max-width:68ch; }
+.note{ margin-top:10px; font-size:.85rem; color:var(--muted); }
+
+nav.steps{ display:flex; gap:6px; margin:26px 0 18px; overflow-x:auto; padding-bottom:4px; }
+nav.steps button{
+  flex:0 0 auto; border:1px solid var(--line); background:var(--surface); color:var(--ink);
+  font:inherit; font-size:.92rem; padding:9px 14px; border-radius:999px; cursor:pointer; display:flex; align-items:center; gap:8px;
+}
+nav.steps button[aria-current="step"] .n{ background:var(--gold); color:var(--gold-ink); }
+nav.steps button .n{ display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--bg); font-weight:700; font-size:.8rem; }
+nav.steps button[aria-current="step"]{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+
+nav.steps button .tick{ color:var(--ok); font-weight:700; }
+button:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+
+section.panel{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px; }
+section.panel h2{ margin:0 0 4px; font-size:1.35rem; color:var(--ink); padding-left:12px; border-left:4px solid var(--gold); }
+section.panel > p.lead{ margin:0 0 18px; color:var(--muted); max-width:72ch; }
+
+.scroll{ overflow-x:auto; }
+table{ border-collapse:collapse; width:100%; font-size:.9rem; }
+th,td{ text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th{ font-weight:600; color:var(--muted); font-size:.82rem; }
+td.num, th.num{ text-align:right; }
+tr.flag td{ background:var(--warn-bg); }
+tr.excluded td{ color:var(--muted); text-decoration:line-through; }
+.swatch{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:middle; }
+
+.btn{ font:inherit; font-weight:700; border-radius:999px; padding:9px 14px; cursor:pointer; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink); }
+.btn.ghost{ background:transparent; color:var(--accent); }
+.btn:disabled{ opacity:.45; cursor:not-allowed; }
+.row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+
+.issue{ display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; border:1px solid var(--line); border-left:4px solid var(--bad); border-radius:8px; padding:12px 14px; margin-bottom:10px; }
+.issue.fixed{ border-left-color:var(--ok); opacity:.7; }
+.issue h3{ margin:0; font-size:.98rem; }
+.issue p{ margin:2px 0 0; color:var(--muted); font-size:.88rem; }
+.pill{ display:inline-block; font-size:.78rem; font-weight:600; padding:2px 8px; border-radius:999px; }
+.pill.bad{ background:var(--bad-bg); color:var(--bad); }
+.pill.ok{ background:var(--ok-bg); color:var(--ok); }
+.pill.warn{ background:var(--warn-bg); color:var(--warn); }
+
+.banner{ border-radius:10px; padding:12px 14px; margin-bottom:16px; font-size:.95rem; }
+.banner.bad{ background:var(--bad-bg); color:var(--bad); }
+.banner.ok{ background:var(--ok-bg); color:var(--ok); }
+.banner.warn{ background:var(--warn-bg); color:var(--warn); }
+
+.stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:16px 0; }
+.stat{ border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.stat .k{ font-size:.82rem; color:var(--muted); }
+.stat .v{ font-size:1.35rem; font-weight:700; }
+
+.chartbox{ position:relative; border:1px solid var(--line); border-radius:10px; padding:10px 8px 4px; }
+.chartbox svg{ display:block; width:100%; min-width:720px; height:auto; }
+.chart-scroll{ overflow-x:auto; }
+.legend{ display:flex; flex-wrap:wrap; gap:14px; font-size:.84rem; color:var(--muted); margin:10px 2px 0; }
+.legend .ln{ display:inline-block; width:18px; height:0; border-top:2px solid var(--ink); vertical-align:middle; margin-right:6px; }
+.legend .ln.dash{ border-top-style:dashed; border-color:var(--muted); }
+#tip{ position:absolute; pointer-events:none; background:var(--ink); color:var(--surface); font-size:.8rem; padding:8px 10px; border-radius:8px; line-height:1.35; display:none; z-index:5; white-space:nowrap; }
+
+.charge{ margin-top:16px; }
+.bar{ height:14px; background:var(--bg); border-radius:7px; overflow:hidden; border:1px solid var(--line); }
+.bar > span{ display:block; height:100%; background:var(--storage); }
+
+.opts{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+.opt{ border:1px solid var(--line); border-radius:10px; padding:14px; cursor:pointer; display:flex; gap:10px; align-items:flex-start; }
+.opt input{ margin-top:4px; width:18px; height:18px; accent-color:var(--accent); }
+.opt.on{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+.opt h3{ margin:0; font-size:.98rem; }
+.opt p{ margin:2px 0 0; font-size:.86rem; color:var(--muted); }
+.opt .price{ font-weight:700; color:var(--ink); }
+
+ul.check{ list-style:none; padding:0; margin:0 0 16px; }
+ul.check li{ padding:8px 0; border-bottom:1px solid var(--line); display:flex; gap:10px; align-items:baseline; }
+ul.check .mark{ font-weight:800; width:18px; }
+ul.check .y{ color:var(--ok); } ul.check .x{ color:var(--bad); }
+
+footer{ margin-top:22px; color:var(--muted); font-size:.82rem; max-width:80ch; }
+@media (max-width:600px){ .wrap{ padding:20px 14px 40px; } section.panel{ padding:16px; } .issue{ grid-template-columns:1fr; } }
+@media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <div class="brand"><span class="bolt" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#07294D"/></svg></span>RA Pre-Filing Check</div>
+  <nav aria-label="Links"><a href="#steps">Demo</a><a href="https://linkedin.com/in/rishabkumar18" target="_blank" rel="noopener">LinkedIn</a><a href="https://rishabk18.github.io/RK18.github.io/" target="_blank" rel="noopener">Portfolio</a></nav>
+</div></div>
+<div class="hero"><div class="in">
+  <h1>Keeping the lights on starts with numbers you can trust</h1>
+  <p>A month-ahead Resource Adequacy showing for August 2027, run the way I’d run it: validate the contract data, test every hour under Slice of Day, then close any gap at least cost.</p>
+  <div class="meta"><span class="chip gold">Slice of Day</span><span class="chip">18% planning reserve margin</span><span class="chip">Storage charging check</span><span class="chip">Least-cost procurement</span></div>
+</div></div>
+<div class="wrap">
+<nav class="steps" id="steps" aria-label="Steps"></nav>
+  <main id="view"></main>
+
+  <footer>Assumptions: 18% planning reserve margin on the worst-day load shape, storage discharges HE18 to HE21 at 85% round-trip efficiency, demand response available in the Availability Assessment Hours (HE17 to HE21), solar and wind shown with simplified hourly profiles, RA prices are illustrative.</footer>
+</div>
+<div class="sitefoot"><div class="in">
+  <div>Built by Rishab Kumar for the Associate Portfolio Management Analyst interview. Mock portfolio and simplified rules for illustration only.</div>
+  <div>Independent demo. Not affiliated with, endorsed by, or using data from Pacific Gas and Electric Company.</div>
+  <div><a href="mailto:dharishk1803@gmail.com">dharishk1803@gmail.com</a></div>
+</div></div>
+<div id="tip"></div>
+
+<script>
+(function(){
+  const PRM = 0.18;
+  const RTE = 0.85;
+  const HOURS = 24;
+  const LOAD = [4200,3950,3800,3720,3750,3950,4300,4650,4950,5250,5550,5850,6150,6400,6650,6850,7000,7050,6950,6700,6300,5800,5200,4650];
+  const REQ = LOAD.map(v => Math.round(v * (1 + PRM)));
+  const TYPES = {
+    Nuclear:{color:'--nuclear'}, Hydro:{color:'--hydro'}, Gas:{color:'--gas'}, Solar:{color:'--solar'},
+    Wind:{color:'--wind'}, Storage:{color:'--storage'}, Import:{color:'--import'}, DR:{color:'--dr', label:'Demand response'}
+  };
+  const ORDER = ['Nuclear','Hydro','Gas','Import','Wind','Solar','DR','Storage'];
+  const SOLAR = [0,0,0,0,0,0,.05,.2,.45,.65,.8,.88,.9,.88,.82,.7,.5,.28,.08,0,0,0,0,0];
+  const STORAGE_WIN = [17,18,19,20];      // HE18 to HE21
+  const AAH = [16,17,18,19,20];           // HE17 to HE21
+  function profile(type, h){
+    switch(type){
+      case 'Nuclear': case 'Gas': case 'Import': return 1;
+      case 'Hydro': return (h >= 11 && h <= 21) ? 1 : 0.7;
+      case 'Solar': return SOLAR[h];
+      case 'Wind': return h <= 8 ? 0.55 : (h <= 15 ? 0.3 : 0.5);
+      case 'Storage': return STORAGE_WIN.includes(h) ? 1 : 0;
+      case 'DR': return AAH.includes(h) ? 1 : 0;
+    }
+    return 0;
+  }
+
+  const START = [
+    {id:'R-0100', name:'Coastal Nuclear Unit', type:'Nuclear', nameplate:2000, nqc:2000, end:'2027-12-31'},
+    {id:'R-0101', name:'CCGT North', type:'Gas', nameplate:1150, nqc:1100, end:'2028-12-31'},
+    {id:'R-0102', name:'CCGT Delta', type:'Gas', nameplate:950, nqc:900, end:'2027-12-31'},
+    {id:'R-0103', name:'CCGT Delta', type:'Gas', nameplate:950, nqc:900, end:'2027-12-31', dupOf:'R-0102'},
+    {id:'R-0104', name:'Valley Peaker', type:'Gas', nameplate:420, nqc:400, end:'2029-06-30'},
+    {id:'R-0105', name:'CCGT South', type:'Gas', nameplate:840, nqc:800, end:'2027-12-31'},
+    {id:'R-0106', name:'Solar Valley', type:'Solar', nameplate:1500, nqc:1400, end:'2040-12-31'},
+    {id:'R-0107', name:'Solar Ridge', type:'Solar', nameplate:1000, nqc:1250, end:'2038-12-31', refNqc:950},
+    {id:'R-0108', name:'Altamont Wind', type:'Wind', nameplate:320, nqc:300, end:'2031-12-31'},
+    {id:'R-0109', name:'Moss Storage', type:'Storage', nameplate:450, nqc:4500, end:'2035-12-31', refNqc:450},
+    {id:'R-0110', name:'Bay Storage', type:'Storage', nameplate:600, nqc:600, end:'2036-12-31'},
+    {id:'R-0111', name:'Northwest Import A', type:'Import', nameplate:400, nqc:400, end:'2027-07-31'},
+    {id:'R-0112', name:'Delta Battery', type:'BESS-4hr', nameplate:300, nqc:300, end:'2034-12-31', mapTo:'Storage'},
+    {id:'R-0113', name:'Ag Pumping DR', type:'DR', nameplate:150, nqc:null, end:'2027-12-31', refNqc:120},
+    {id:'R-0114', name:'Hydro Portfolio', type:'Hydro', nameplate:1000, nqc:900, end:'2027-12-31'},
+    {id:'R-0115', name:'Southwest Import B', type:'Import', nameplate:500, nqc:500, end:'2027-12-31'}
+  ];
+  const MONTH_START = '2027-08-01';
+
+  const OPTIONS = [
+    {key:'A', title:'Buy 250 MW of 4-hour storage', type:'Storage', mw:250, price:11.00, note:'Discharges HE18 to HE21 and adds charging need.'},
+    {key:'B', title:'Buy 250 MW resource-specific import RA', type:'Import', mw:250, price:8.50, note:'Flat across all 24 hours.'},
+    {key:'C', title:'Buy 250 MW gas peaker RA', type:'Gas', mw:250, price:10.00, note:'Flat across all 24 hours.'},
+    {key:'D', title:'Enroll 250 MW demand response', type:'DR', mw:250, price:6.00, note:'Available only HE17 to HE21.'}
+  ];
+
+  const state = {
+    rows: JSON.parse(JSON.stringify(START)),
+    log: [],
+    step: 0,
+    picks: new Set(),
+    visited: new Set([0])
+  };
+
+  /* ---------- validation ---------- */
+  function issues(rows){
+    const out = [];
+    const seen = {};
+    rows.forEach(r => {
+      if (r.excluded) return;
+      const sig = r.name + '|' + r.type + '|' + r.nqc;
+      if (r.dupOf && seen[sig]) out.push({id:r.id, rule:'Duplicate contract', detail:`${r.id} repeats ${r.dupOf} (${r.name}, ${fmt(r.nqc)} MW). Counting it twice overstates capacity.`, fix:'Remove duplicate', apply:() => { r.excluded = 'Duplicate of ' + r.dupOf; return ['status', 'active', 'removed']; }});
+      seen[sig] = true;
+      if (!TYPES[r.type]) out.push({id:r.id, rule:'Unmapped resource type', detail:`“${r.type}” is not in the resource type mapping table, so ${r.name} would be dropped from the showing.`, fix:`Map to ${r.mapTo}`, apply:() => { const o = r.type; r.type = r.mapTo; return ['type', o, r.mapTo]; }});
+      if (r.nqc == null) out.push({id:r.id, rule:'Missing NQC', detail:`${r.name} has no qualifying capacity value. Reference data lists ${fmt(r.refNqc)} MW.`, fix:`Pull ${fmt(r.refNqc)} MW from reference`, apply:() => { r.nqc = r.refNqc; return ['nqc', 'blank', r.refNqc]; }});
+      else if (r.nqc > r.nameplate) out.push({id:r.id, rule:'NQC exceeds nameplate', detail:`${r.name} shows ${fmt(r.nqc)} MW against a ${fmt(r.nameplate)} MW nameplate. Reference QC is ${fmt(r.refNqc)} MW.`, fix:`Correct to ${fmt(r.refNqc)} MW`, apply:() => { const o = r.nqc; r.nqc = r.refNqc; return ['nqc', o, r.refNqc]; }});
+      if (r.end < MONTH_START) out.push({id:r.id, rule:'Contract expired before month', detail:`${r.name} ends ${r.end}, before the August 2027 compliance month.`, fix:'Exclude from showing', apply:() => { r.excluded = 'Contract ended ' + r.end; return ['status', 'active', 'excluded']; }});
+    });
+    return out;
+  }
+
+  /* ---------- Slice of Day math ---------- */
+  function usable(rows){ return rows.filter(r => !r.excluded && TYPES[r.type] && r.nqc != null); }
+  function slices(rows, picks){
+    const byType = {}; ORDER.forEach(t => byType[t] = new Array(HOURS).fill(0));
+    usable(rows).forEach(r => { for (let h=0; h<HOURS; h++) byType[r.type][h] += r.nqc * profile(r.type, h); });
+    (picks || []).forEach(k => { const o = OPTIONS.find(x => x.key === k); for (let h=0; h<HOURS; h++) byType[o.type][h] += o.mw * profile(o.type, h); });
+    const total = new Array(HOURS).fill(0).map((_,h) => ORDER.reduce((s,t) => s + byType[t][h], 0));
+    const margin = total.map((v,h) => Math.round(v - REQ[h]));
+    const storageMW = byType.Storage[STORAGE_WIN[0]];
+    const need = Math.round(storageMW * STORAGE_WIN.length / RTE);
+    let avail = 0;
+    for (let h=0; h<HOURS; h++){ if (!STORAGE_WIN.includes(h) && margin[h] > 0) avail += margin[h]; }
+    return {byType, total, margin, need, avail: Math.round(avail), deficits: margin.map((m,h)=>({h,m})).filter(x => x.m < 0)};
+  }
+
+  /* ---------- helpers ---------- */
+  const fmt = n => (n == null ? 'blank' : Math.round(n).toLocaleString('en-US'));
+  const money = n => '$' + (n/1e6).toFixed(2) + 'M';
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const el = id => document.getElementById(id);
+  const he = h => 'HE' + (h+1);
+  function now(){ const d = new Date(); return d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}); }
+
+  const STEPS = ['Contract data','Validate','Slice of Day','Close the gap','Filing summary'];
+
+  function renderSteps(){
+    const open = issues(state.rows).length;
+    el('steps').innerHTML = STEPS.map((s,i) => {
+      const done = (i === 1 && open === 0) || (i === 0 && state.visited.has(1));
+      return `<button type="button" data-step="${i}" ${state.step===i?'aria-current="step"':''}><span class="n">${i+1}</span>${s}${done && state.step!==i ? ' <span class="tick" aria-label="done">✓</span>' : ''}</button>`;
+    }).join('');
+  }
+
+  function go(i){ state.step = i; state.visited.add(i); render(); window.scrollTo({top:0, behavior:'smooth'}); }
+
+  /* ---------- views ---------- */
+  function viewData(){
+    const iss = issues(state.rows); const flagged = new Set(iss.map(x => x.id));
+    return `<section class="panel">
+      <h2>Contract data for the August 2027 showing</h2>
+      <p class="lead">Sixteen RA contracts pulled from the central database, the kind of result a SQL join between contracts and resource reference data would return. Highlighted rows fail at least one check.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Resource ID</th><th>Name</th><th>Type</th><th class="num">Nameplate (MW)</th><th class="num">NQC (MW)</th><th>Contract end</th><th>Status</th></tr></thead>
+        <tbody>${state.rows.map(r => `<tr class="${r.excluded?'excluded':(flagged.has(r.id)?'flag':'')}">
+          <td>${r.id}</td><td>${r.name}</td>
+          <td>${TYPES[r.type] ? `<span class="swatch" style="background:var(${TYPES[r.type].color})"></span>` : ''}${r.type}</td>
+          <td class="num">${fmt(r.nameplate)}</td><td class="num">${fmt(r.nqc)}</td><td>${r.end}</td>
+          <td>${r.excluded ? `<span class="pill warn">${r.excluded}</span>` : (flagged.has(r.id) ? '<span class="pill bad">Needs review</span>' : '<span class="pill ok">Clean</span>')}</td></tr>`).join('')}
+        </tbody></table></div>
+      <div class="row" style="margin-top:16px"><button class="btn" data-go="1">Run validation checks</button><button class="btn ghost" data-go="2">Skip to Slice of Day</button></div>
+    </section>`;
+  }
+
+  function viewValidate(){
+    const iss = issues(state.rows);
+    return `<section class="panel">
+      <h2>Validation checks</h2>
+      <p class="lead">Five rules run before any number goes near a filing: duplicates, unmapped types, missing values, NQC above nameplate, and contracts outside the compliance month. Every fix is written to the change log.</p>
+      ${iss.length ? `<div class="banner bad">${iss.length} issue${iss.length>1?'s':''} found. The showing is not ready for review.</div>` : `<div class="banner ok">All checks pass. Data is ready for the Slice of Day test.</div>`}
+      ${iss.map((x,i) => `<div class="issue"><div><h3>${x.rule} <span class="pill bad">${x.id}</span></h3><p>${x.detail}</p></div><button class="btn ghost" data-fix="${i}">${x.fix}</button></div>`).join('')}
+      <div class="row" style="margin:6px 0 20px">${iss.length ? '<button class="btn" data-fixall="1">Apply all fixes</button>' : ''}<button class="btn ${iss.length?'ghost':''}" data-go="2">Run Slice of Day</button></div>
+      <h3 style="margin:0 0 8px;font-size:1rem">Change log</h3>
+      ${state.log.length ? `<div class="scroll"><table><thead><tr><th>Time</th><th>Resource</th><th>Field</th><th>Old</th><th>New</th><th>Reason</th><th>By</th></tr></thead><tbody>
+        ${state.log.slice().reverse().map(l => `<tr><td>${l.t}</td><td>${l.id}</td><td>${l.field}</td><td>${l.old}</td><td>${l.new}</td><td>${l.reason}</td><td>R. Kumar</td></tr>`).join('')}
+      </tbody></table></div>` : `<p style="color:var(--muted);margin:0">No changes yet. Apply a fix and it will be recorded here with what changed and why.</p>`}
+    </section>`;
+  }
+
+  function chartSVG(s){
+    const W = 960, H = 380, L = 56, R = 14, T = 18, B = 40;
+    const iw = W - L - R, ih = H - T - B;
+    const maxV = Math.max(...s.total, ...REQ);
+    const top = Math.ceil(maxV / 2000) * 2000;
+    const y = v => T + ih - (v / top) * ih;
+    const bw = iw / HOURS, gap = 4;
+    let g = '';
+    for (let v = 0; v <= top; v += 2000){
+      g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--line')}" />`;
+      g += `<text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="${css('--muted')}">${(v/1000).toFixed(0)}k</text>`;
+    }
+    for (let h = 0; h < HOURS; h++){
+      let acc = 0; const x = L + h*bw + gap/2;
+      ORDER.forEach(t => {
+        const v = s.byType[t][h]; if (!v) return;
+        g += `<rect x="${x}" y="${y(acc+v)}" width="${bw-gap}" height="${y(acc)-y(acc+v)}" fill="${css(TYPES[t].color)}" />`;
+        acc += v;
+      });
+      if (s.margin[h] < 0) g += `<rect x="${x}" y="${y(REQ[h])}" width="${bw-gap}" height="${y(acc)-y(REQ[h])}" fill="${css('--bad')}" opacity=".22" stroke="${css('--bad')}" stroke-dasharray="3 2" />`;
+      if (h % 2 === 0 || HOURS <= 12) g += `<text x="${x+(bw-gap)/2}" y="${H-B+18}" text-anchor="middle" font-size="11" fill="${css('--muted')}">${h+1}</text>`;
+      g += `<rect class="hit" data-h="${h}" x="${L+h*bw}" y="${T}" width="${bw}" height="${ih}" fill="transparent" />`;
+    }
+    let req = '', load = '';
+    for (let h = 0; h < HOURS; h++){
+      const x1 = L + h*bw, x2 = x1 + bw;
+      req += `${h?'L':'M'}${x1},${y(REQ[h])}L${x2},${y(REQ[h])}`;
+      load += `${h?'L':'M'}${x1},${y(LOAD[h])}L${x2},${y(LOAD[h])}`;
+    }
+    g += `<path d="${load}" fill="none" stroke="${css('--muted')}" stroke-width="1.5" stroke-dasharray="5 4" />`;
+    g += `<path d="${req}" fill="none" stroke="${css('--ink')}" stroke-width="2.5" />`;
+    g += `<text x="${L + iw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="${css('--muted')}">Hour ending (Pacific time)</text>`;
+    g += `<text transform="translate(14 ${T+ih/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="${css('--muted')}">MW</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hourly RA capacity shown by resource type against the requirement">${g}</svg>`;
+  }
+
+  function legend(){
+    return `<div class="legend">${ORDER.map(t => `<span><span class="swatch" style="background:var(${TYPES[t].color})"></span>${TYPES[t].label||t}</span>`).join('')}
+      <span><span class="ln"></span>Requirement (load + 18%)</span><span><span class="ln dash"></span>Forecast load</span>
+      <span><span class="swatch" style="background:var(--bad);opacity:.4"></span>Shortfall</span></div>`;
+  }
+
+  function chargeBlock(s){
+    const ok = s.avail >= s.need; const pct = s.need ? Math.min(100, Math.round(s.avail / s.need * 100)) : 100;
+    return `<div class="charge"><div class="row" style="justify-content:space-between"><strong>Storage charging sufficiency</strong><span class="pill ${ok?'ok':'bad'}">${ok?'Pass':'Fail'}</span></div>
+      <p style="margin:4px 0 8px;color:var(--muted);font-size:.9rem">${fmt(s.need)} MWh needed to charge the storage shown, ${fmt(s.avail)} MWh of surplus available outside the discharge window.</p>
+      <div class="bar"><span style="width:${pct}%"></span></div></div>`;
+  }
+
+  function viewSlice(){
+    const open = issues(state.rows);
+    const s = slices(state.rows, []);
+    const minH = s.margin.indexOf(Math.min(...s.margin));
+    return `<section class="panel">
+      <h2>Slice of Day test, August 2027 worst day</h2>
+      <p class="lead">Every hour must be covered by capacity that can actually produce in that hour. Hover a bar to see the hour.</p>
+      ${open.length ? `<div class="banner warn">Running on unvalidated data. ${open.length} open issue${open.length>1?'s':''} are inflating this picture. <button class="btn ghost" data-go="1" style="margin-left:6px;padding:4px 10px">Fix them</button></div>`
+        : (s.deficits.length ? `<div class="banner bad">Clean data shows a shortfall in ${s.deficits.map(d => he(d.h)).join(' and ')}. The validated portfolio is not yet compliant.</div>` : `<div class="banner ok">Every hour is covered.</div>`)}
+      <div class="stats">
+        <div class="stat"><div class="k">Peak requirement</div><div class="v">${fmt(Math.max(...REQ))} MW</div></div>
+        <div class="stat"><div class="k">Tightest hour</div><div class="v">${he(minH)}: ${s.margin[minH] >= 0 ? '+' : ''}${fmt(s.margin[minH])} MW</div></div>
+        <div class="stat"><div class="k">Hours short</div><div class="v">${s.deficits.length} of 24</div></div>
+        <div class="stat"><div class="k">Largest shortfall</div><div class="v">${s.deficits.length ? fmt(-Math.min(...s.deficits.map(d=>d.m))) + ' MW' : 'None'}</div></div>
+      </div>
+      <div class="chartbox"><div class="chart-scroll" id="chartWrap">${chartSVG(s)}</div>${legend()}</div>
+      ${chargeBlock(s)}
+      <div class="row" style="margin-top:18px">${open.length ? '<button class="btn" data-go="1">Validate data first</button>' : (s.deficits.length ? '<button class="btn" data-go="3">Close the gap</button>' : '<button class="btn" data-go="4">Go to filing summary</button>')}</div>
+    </section>`;
+  }
+
+  function bestPlan(){
+    let best = null;
+    for (let mask = 1; mask < 16; mask++){
+      const ks = OPTIONS.filter((_,i) => mask & (1<<i)).map(o => o.key);
+      const s = slices(state.rows, ks);
+      if (s.deficits.length === 0 && s.avail >= s.need){
+        const cost = ks.reduce((c,k) => { const o = OPTIONS.find(x=>x.key===k); return c + o.mw*1000*o.price; }, 0);
+        if (!best || cost < best.cost) best = {ks, cost};
+      }
+    }
+    return best;
+  }
+
+  function viewGap(){
+    const open = issues(state.rows);
+    const base = slices(state.rows, []);
+    const picks = [...state.picks];
+    const s = slices(state.rows, picks);
+    const cost = picks.reduce((c,k) => { const o = OPTIONS.find(x=>x.key===k); return c + o.mw*1000*o.price; }, 0);
+    const best = bestPlan();
+    const clears = s.deficits.length === 0 && s.avail >= s.need;
+    return `<section class="panel">
+      <h2>Close the gap at least cost</h2>
+      <p class="lead">${open.length ? 'Validate the data first so you are solving the real gap.' : `Shortfall to cover: ${base.deficits.map(d => `${he(d.h)} (${fmt(-d.m)} MW)`).join(', ') || 'none'}. Pick one or more options and the test reruns. Prices are illustrative, in $/kW-month.`}</p>
+      <div class="opts">${OPTIONS.map(o => `<label class="opt ${state.picks.has(o.key)?'on':''}"><input type="checkbox" data-pick="${o.key}" ${state.picks.has(o.key)?'checked':''} ${open.length?'disabled':''}>
+        <div><h3>${o.title}</h3><p><span class="price">$${o.price.toFixed(2)}</span>/kW-month, ${money(o.mw*1000*o.price)} a month</p><p>${o.note}</p></div></label>`).join('')}</div>
+      ${!open.length ? `<div class="stats">
+        <div class="stat"><div class="k">Selected cost</div><div class="v">${money(cost)}/mo</div></div>
+        <div class="stat"><div class="k">Hours still short</div><div class="v">${s.deficits.length ? s.deficits.map(d => he(d.h)).join(', ') : 'None'}</div></div>
+        <div class="stat"><div class="k">Charging check</div><div class="v">${s.avail >= s.need ? 'Pass' : 'Fail'}</div></div>
+        <div class="stat"><div class="k">Least-cost plan that clears</div><div class="v">${best ? best.ks.join(' + ') + ', ' + money(best.cost) : 'None'}</div></div>
+      </div>
+      ${picks.length ? (clears ? `<div class="banner ok">This selection covers every hour${best && best.cost < cost ? `, but option ${best.ks.join(' + ')} does it for ${money(cost-best.cost)} less each month.` : ' at the lowest cost found.'}</div>` : `<div class="banner bad">This selection still leaves ${s.deficits.length ? s.deficits.map(d=>he(d.h)).join(' and ') + ' short' : 'storage without enough charging energy'}. Capacity has to exist in the hour it’s needed.</div>`) : ''}
+      <div class="chartbox"><div class="chart-scroll" id="chartWrap">${chartSVG(s)}</div>${legend()}</div>
+      <div class="row" style="margin-top:18px"><button class="btn" data-go="4" ${clears?'':'disabled'}>Go to filing summary</button>${best ? `<button class="btn ghost" data-best="1">Apply least-cost plan</button>` : ''}</div>` : `<div class="row" style="margin-top:16px"><button class="btn" data-go="1">Go to validation</button></div>`}
+    </section>`;
+  }
+
+  function viewSummary(){
+    const open = issues(state.rows);
+    const picks = [...state.picks];
+    const s = slices(state.rows, picks);
+    const cost = picks.reduce((c,k) => { const o = OPTIONS.find(x=>x.key===k); return c + o.mw*1000*o.price; }, 0);
+    const checks = [
+      [open.length === 0, 'All validation checks pass', open.length ? `${open.length} open` : `${state.log.length} fixes logged`],
+      [s.deficits.length === 0, 'Every hour covered under Slice of Day', s.deficits.length ? s.deficits.map(d=>he(d.h)).join(', ') + ' short' : '24 of 24 hours'],
+      [s.avail >= s.need, 'Storage charging sufficiency', `${fmt(s.avail)} of ${fmt(s.need)} MWh`],
+      [state.log.length > 0 || open.length === 0, 'Change log documents every edit', `${state.log.length} entries`],
+      [picks.length > 0 || slices(state.rows,[]).deficits.length === 0, 'Gap closed with a costed decision', picks.length ? `${picks.join(' + ')}, ${money(cost)}/mo` : 'No purchase needed']
+    ];
+    const ready = checks.every(c => c[0]);
+    const byType = ORDER.map(t => ({t, mw: Math.round(s.byType[t].reduce((a,b)=>Math.max(a,b),0))})).filter(x => x.mw);
+    return `<section class="panel">
+      <h2>Filing summary</h2>
+      <p class="lead">What would go to the reviewer before the showing is submitted.</p>
+      <div class="banner ${ready?'ok':'bad'}">${ready ? 'Ready for review. Next: reviewer sign-off, then submit the supply plan to CAISO and the filing to the CPUC.' : 'Not ready. Resolve the items marked below.'}</div>
+      <ul class="check">${checks.map(c => `<li><span class="mark ${c[0]?'y':'x'}">${c[0]?'✓':'✗'}</span><span style="flex:1">${c[1]}</span><span style="color:var(--muted)">${c[2]}</span></li>`).join('')}</ul>
+      <div class="scroll"><table><thead><tr><th>Resource type</th><th class="num">Max hourly MW shown</th></tr></thead><tbody>
+        ${byType.map(x => `<tr><td><span class="swatch" style="background:var(${TYPES[x.t].color})"></span>${TYPES[x.t].label||x.t}</td><td class="num">${fmt(x.mw)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="row" style="margin-top:18px"><button class="btn ghost" data-reset="1">Reset demo</button></div>
+    </section>`;
+  }
+
+  /* ---------- render + events ---------- */
+  function render(){
+    renderSteps();
+    const v = [viewData, viewValidate, viewSlice, viewGap, viewSummary][state.step]();
+    el('view').innerHTML = v;
+    bindChart();
+  }
+
+  function logFix(x){
+    const res = x.apply();
+    state.log.push({t: now(), id: x.id, field: res[0], old: fmt(res[1]) === 'NaN' ? res[1] : (typeof res[1] === 'number' ? fmt(res[1]) : res[1]), new: typeof res[2] === 'number' ? fmt(res[2]) : res[2], reason: x.rule});
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-step],[data-go],[data-fix],[data-fixall],[data-best],[data-reset]');
+    if (!t) return;
+    if (t.dataset.step) return go(+t.dataset.step);
+    if (t.dataset.go) return go(+t.dataset.go);
+    if (t.dataset.fix){ const x = issues(state.rows)[+t.dataset.fix]; if (x) logFix(x); return render(); }
+    if (t.dataset.fixall){ let x; let guard = 0; while ((x = issues(state.rows)[0]) && guard++ < 20) logFix(x); return render(); }
+    if (t.dataset.best){ const b = bestPlan(); if (b){ state.picks = new Set(b.ks); } return render(); }
+    if (t.dataset.reset){ state.rows = JSON.parse(JSON.stringify(START)); state.log = []; state.picks = new Set(); state.visited = new Set([0]); return go(0); }
+  });
+  document.addEventListener('change', e => {
+    const t = e.target.closest('[data-pick]'); if (!t) return;
+    t.checked ? state.picks.add(t.dataset.pick) : state.picks.delete(t.dataset.pick);
+    render();
+  });
+
+  function bindChart(){
+    const wrap = el('chartWrap'); if (!wrap) return;
+    const tip = el('tip');
+    const picks = state.step === 3 ? [...state.picks] : [];
+    const s = slices(state.rows, picks);
+    wrap.querySelectorAll('.hit').forEach(r => {
+      r.addEventListener('mousemove', ev => {
+        const h = +r.dataset.h;
+        const parts = ORDER.filter(t => s.byType[t][h] > 0).map(t => `${TYPES[t].label||t}: ${fmt(s.byType[t][h])}`).join('<br>');
+        tip.innerHTML = `<strong>${he(h)}</strong><br>Requirement: ${fmt(REQ[h])} MW<br>Shown: ${fmt(s.total[h])} MW<br>Margin: ${s.margin[h]>=0?'+':''}${fmt(s.margin[h])} MW<br><span style="opacity:.8">${parts}</span>`;
+        tip.style.display = 'block';
+        const x = Math.min(ev.pageX + 14, window.scrollX + document.documentElement.clientWidth - 220);
+        tip.style.left = x + 'px'; tip.style.top = (ev.pageY + 14) + 'px';
+      });
+      r.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+    });
+  }
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+  new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  render();
+})();
+</script>
+</body>
+</html>
