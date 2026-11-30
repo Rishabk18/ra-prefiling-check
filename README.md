@@ -2,7 +2,7 @@
 
 An interactive demo of how I'd approach a monthly Resource Adequacy (RA) compliance showing, built for the Associate Portfolio Management Analyst interview.
 
-**Live demo:** https://YOUR-USERNAME.github.io/ra-prefiling-check/
+**Live demo:** https://YOUR-RishabKumar.github.io/ra-prefiling-check/
 
 ## What it does
 
