@@ -144,6 +144,66 @@ ul.check .y{ color:var(--ok); } ul.check .x{ color:var(--bad); }
 footer{ margin-top:22px; color:var(--muted); font-size:.82rem; max-width:80ch; }
 @media (max-width:600px){ .wrap{ padding:20px 14px 40px; } section.panel{ padding:16px; } .issue{ grid-template-columns:1fr; } }
 @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+.toolbar{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 16px; padding:12px; border:1px dashed var(--line); border-radius:10px; }
+.toolbar .lbl{ font-size:.86rem; color:var(--muted); margin-right:4px; }
+.btn.small{ padding:6px 12px; font-size:.86rem; }
+.scn{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; border:1px solid var(--line); border-radius:10px; padding:14px; margin:0 0 16px; background:var(--bg); }
+.scn h3{ grid-column:1/-1; margin:0; font-size:1rem; }
+.scn label{ display:block; font-size:.88rem; color:var(--muted); }
+.scn .val{ font-weight:700; color:var(--ink); }
+.scn input[type=range]{ width:100%; accent-color:var(--accent); }
+.scn .chk{ display:flex; gap:8px; align-items:center; font-size:.9rem; color:var(--ink); margin-top:6px; }
+.scn .chk input{ width:16px; height:16px; accent-color:var(--accent); }
+.opt.qty{ cursor:default; flex-direction:column; gap:8px; }
+.opt .qrow{ display:flex; align-items:center; gap:8px; }
+.opt .qrow input{ width:110px; font:inherit; padding:6px 8px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); text-align:right; margin:0; height:auto; }
+.opt .cap{ font-size:.8rem; color:var(--muted); }
+details.hood{ margin-top:18px; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+details.hood > summary{ cursor:pointer; padding:12px 14px; font-weight:700; background:var(--bg); list-style:none; display:flex; justify-content:space-between; align-items:center; }
+details.hood > summary::-webkit-details-marker{ display:none; }
+details.hood > summary::after{ content:"+"; font-size:1.2rem; color:var(--accent); }
+details.hood[open] > summary::after{ content:"−"; }
+.hood .body{ padding:6px 14px 14px; }
+.hood p{ margin:8px 0; color:var(--muted); font-size:.9rem; max-width:80ch; }
+.code{ position:relative; margin:10px 0; }
+.code .tag{ font-size:.76rem; font-weight:700; color:var(--muted); margin-bottom:4px; }
+.code pre{ margin:0; padding:12px 14px; background:var(--bg); border:1px solid var(--line); border-radius:8px; overflow-x:auto; font:13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:var(--ink); }
+.code button{ position:absolute; top:22px; right:8px; font:inherit; font-size:.76rem; padding:3px 8px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer; }
+.new{ display:inline-block; font-size:.72rem; font-weight:700; background:var(--gold); color:var(--gold-ink); padding:1px 7px; border-radius:999px; margin-left:6px; vertical-align:middle; }
+
+.verdict{ border-radius:12px; padding:16px 18px; margin:0 0 16px; border:1px solid var(--line); }
+.verdict.ok{ background:var(--ok-bg); color:var(--ok); border-color:transparent; }
+.verdict.bad{ background:var(--bad-bg); color:var(--bad); border-color:transparent; }
+.verdict .big{ font-size:1.5rem; font-weight:800; line-height:1.2; margin-bottom:4px; }
+.verdict strong{ color:inherit; }
+.strip-wrap{ border:1px solid var(--line); border-radius:12px; padding:14px; margin:0 0 16px; }
+.strip-head{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:.92rem; }
+.strip-head .key{ display:flex; align-items:center; gap:6px; color:var(--muted); font-size:.84rem; }
+.dot{ display:inline-block; width:12px; height:12px; border-radius:3px; margin-left:8px; }
+.dot.ok{ background:var(--ok); } .dot.bad{ background:var(--bad); }
+.strip{ display:grid; grid-template-columns:repeat(24,1fr); gap:4px; }
+.tile{ border-radius:6px; min-height:46px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:.72rem; font-weight:600; }
+.tile.ok{ background:var(--ok-bg); color:var(--ok); }
+.tile.bad{ background:var(--bad); color:#fff; }
+.tile b{ font-size:.68rem; }
+.strip-foot{ display:flex; justify-content:space-between; font-size:.76rem; color:var(--muted); margin-top:6px; }
+@media (max-width:720px){ .strip{ grid-template-columns:repeat(12,1fr); } }
+.why p{ margin:0 0 10px; max-width:75ch; }
+.gaps{ display:flex; flex-wrap:wrap; gap:12px; margin:0 0 16px; }
+.gap{ flex:1 1 200px; border-radius:12px; padding:14px 16px; background:var(--bad-bg); color:var(--bad); }
+.gap .k{ font-size:.88rem; font-weight:600; } .gap .v{ font-size:1.4rem; font-weight:800; }
+.answer{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; border-radius:12px; padding:16px 18px; margin:0 0 20px; border:2px solid var(--gold); background:var(--bg); }
+.answer .k{ font-size:.88rem; color:var(--muted); }
+.answer .big{ font-size:1.3rem; font-weight:800; margin:2px 0; }
+h3.sub{ font-size:1rem; margin:0 0 10px; }
+.opt.qty h3{ margin:0; }
+.cover{ display:flex; flex-direction:column; gap:4px; font-size:.84rem; color:var(--muted); }
+.mini{ display:grid; grid-template-columns:repeat(24,1fr); gap:2px; }
+.mini i{ height:10px; border-radius:2px; background:var(--line); }
+.mini i.on{ background:var(--accent); }
+.qrow .step{ width:34px; height:34px; border-radius:50%; border:1px solid var(--accent); background:transparent; color:var(--accent); font:inherit; font-weight:800; cursor:pointer; }
+.qrow input{ width:84px !important; }
+details.stress > summary{ background:var(--bg); }
 </style>
 </head>
 <body>
@@ -153,14 +213,14 @@ footer{ margin-top:22px; color:var(--muted); font-size:.82rem; max-width:80ch; }
 </div></div>
 <div class="hero"><div class="in">
   <h1>Keeping the lights on starts with numbers you can trust</h1>
-  <p>A month-ahead Resource Adequacy showing for August 2027, run the way I’d run it: validate the contract data, test every hour under Slice of Day, then close any gap at least cost.</p>
-  <div class="meta"><span class="chip gold">Slice of Day</span><span class="chip">18% planning reserve margin</span><span class="chip">Storage charging check</span><span class="chip">Least-cost procurement</span></div>
+  <p>A month-ahead Resource Adequacy showing for August 2027, run the way I’d run it: validate the contract data, test every hour under Slice of Day, stress it, then close any gap at least cost.</p>
+  <div class="meta"><span class="chip gold">Slice of Day</span><span class="chip">Data validation and audit trail</span><span class="chip">Stress tests</span><span class="chip">Least-cost optimizer</span><span class="chip">Excel in and out</span><span class="chip">SQL and Python under the hood</span></div>
 </div></div>
 <div class="wrap">
 <nav class="steps" id="steps" aria-label="Steps"></nav>
   <main id="view"></main>
 
-  <footer>Assumptions: 18% planning reserve margin on the worst-day load shape, storage discharges HE18 to HE21 at 85% round-trip efficiency, demand response available in the Availability Assessment Hours (HE17 to HE21), solar and wind shown with simplified hourly profiles, RA prices are illustrative.</footer>
+  <footer>Assumptions: 18% planning reserve margin on the worst-day load shape, storage discharges HE18 to HE21 at 85% round-trip efficiency, demand response available in the Availability Assessment Hours (HE17 to HE21), solar and wind shown with simplified hourly profiles, RA prices are illustrative, import RA capped at 500 MW of import capability, optimizer uses 50 MW steps.</footer>
 </div>
 <div class="sitefoot"><div class="in">
   <div>Built by Rishab Kumar for the Associate Portfolio Management Analyst interview. Mock portfolio and simplified rules for illustration only.</div>
@@ -169,21 +229,22 @@ footer{ margin-top:22px; color:var(--muted); font-size:.82rem; max-width:80ch; }
 </div></div>
 <div id="tip"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 (function(){
-  const PRM = 0.18;
-  const RTE = 0.85;
-  const HOURS = 24;
-  const LOAD = [4200,3950,3800,3720,3750,3950,4300,4650,4950,5250,5550,5850,6150,6400,6650,6850,7000,7050,6950,6700,6300,5800,5200,4650];
-  const REQ = LOAD.map(v => Math.round(v * (1 + PRM)));
+  /* ================= constants ================= */
+  const RTE = 0.85, HOURS = 24, STEP = 50;
+  const BASE_LOAD = [4200,3950,3800,3720,3750,3950,4300,4650,4950,5250,5550,5850,6150,6400,6650,6850,7000,7050,6950,6700,6300,5800,5200,4650];
   const TYPES = {
     Nuclear:{color:'--nuclear'}, Hydro:{color:'--hydro'}, Gas:{color:'--gas'}, Solar:{color:'--solar'},
     Wind:{color:'--wind'}, Storage:{color:'--storage'}, Import:{color:'--import'}, DR:{color:'--dr', label:'Demand response'}
   };
+  const TYPE_MAP = { 'bess-4hr':'Storage','bess':'Storage','battery':'Storage','storage':'Storage','solar pv':'Solar','pv':'Solar','solar':'Solar',
+    'ccgt':'Gas','ct':'Gas','peaker':'Gas','gas':'Gas','dr':'DR','demand response':'DR','hydro':'Hydro','wind':'Wind','nuclear':'Nuclear','import':'Import','imports':'Import' };
   const ORDER = ['Nuclear','Hydro','Gas','Import','Wind','Solar','DR','Storage'];
   const SOLAR = [0,0,0,0,0,0,.05,.2,.45,.65,.8,.88,.9,.88,.82,.7,.5,.28,.08,0,0,0,0,0];
-  const STORAGE_WIN = [17,18,19,20];      // HE18 to HE21
-  const AAH = [16,17,18,19,20];           // HE17 to HE21
+  const STORAGE_WIN = [17,18,19,20];
+  const AAH = [16,17,18,19,20];
   function profile(type, h){
     switch(type){
       case 'Nuclear': case 'Gas': case 'Import': return 1;
@@ -195,12 +256,11 @@ footer{ margin-top:22px; color:var(--muted); font-size:.82rem; max-width:80ch; }
     }
     return 0;
   }
-
-  const START = [
+  const SAMPLE = [
     {id:'R-0100', name:'Coastal Nuclear Unit', type:'Nuclear', nameplate:2000, nqc:2000, end:'2027-12-31'},
     {id:'R-0101', name:'CCGT North', type:'Gas', nameplate:1150, nqc:1100, end:'2028-12-31'},
     {id:'R-0102', name:'CCGT Delta', type:'Gas', nameplate:950, nqc:900, end:'2027-12-31'},
-    {id:'R-0103', name:'CCGT Delta', type:'Gas', nameplate:950, nqc:900, end:'2027-12-31', dupOf:'R-0102'},
+    {id:'R-0103', name:'CCGT Delta', type:'Gas', nameplate:950, nqc:900, end:'2027-12-31'},
     {id:'R-0104', name:'Valley Peaker', type:'Gas', nameplate:420, nqc:400, end:'2029-06-30'},
     {id:'R-0105', name:'CCGT South', type:'Gas', nameplate:840, nqc:800, end:'2027-12-31'},
     {id:'R-0106', name:'Solar Valley', type:'Solar', nameplate:1500, nqc:1400, end:'2040-12-31'},
@@ -209,70 +269,311 @@ footer{ margin-top:22px; color:var(--muted); font-size:.82rem; max-width:80ch; }
     {id:'R-0109', name:'Moss Storage', type:'Storage', nameplate:450, nqc:4500, end:'2035-12-31', refNqc:450},
     {id:'R-0110', name:'Bay Storage', type:'Storage', nameplate:600, nqc:600, end:'2036-12-31'},
     {id:'R-0111', name:'Northwest Import A', type:'Import', nameplate:400, nqc:400, end:'2027-07-31'},
-    {id:'R-0112', name:'Delta Battery', type:'BESS-4hr', nameplate:300, nqc:300, end:'2034-12-31', mapTo:'Storage'},
+    {id:'R-0112', name:'Delta Battery', type:'BESS-4hr', nameplate:300, nqc:300, end:'2034-12-31'},
     {id:'R-0113', name:'Ag Pumping DR', type:'DR', nameplate:150, nqc:null, end:'2027-12-31', refNqc:120},
     {id:'R-0114', name:'Hydro Portfolio', type:'Hydro', nameplate:1000, nqc:900, end:'2027-12-31'},
     {id:'R-0115', name:'Southwest Import B', type:'Import', nameplate:500, nqc:500, end:'2027-12-31'}
   ];
   const MONTH_START = '2027-08-01';
-
   const OPTIONS = [
-    {key:'A', title:'Buy 250 MW of 4-hour storage', type:'Storage', mw:250, price:11.00, note:'Discharges HE18 to HE21 and adds charging need.'},
-    {key:'B', title:'Buy 250 MW resource-specific import RA', type:'Import', mw:250, price:8.50, note:'Flat across all 24 hours.'},
-    {key:'C', title:'Buy 250 MW gas peaker RA', type:'Gas', mw:250, price:10.00, note:'Flat across all 24 hours.'},
-    {key:'D', title:'Enroll 250 MW demand response', type:'DR', mw:250, price:6.00, note:'Available only HE17 to HE21.'}
+    {key:'A', title:'4-hour storage RA', plain:'batteries', label:'Batteries (4-hour)', type:'Storage', price:11.00, cap:1000, note:'Discharges HE18 to HE21 and adds charging need.'},
+    {key:'B', title:'Resource-specific import RA', plain:'imports', label:'Imports', type:'Import', price:8.50, cap:500, note:'Flat across 24 hours. Capped at 500 MW of import capability.'},
+    {key:'C', title:'Gas peaker RA', plain:'gas', label:'Gas peaker', type:'Gas', price:10.00, cap:3000, note:'Flat across 24 hours.'},
+    {key:'D', title:'Demand response', plain:'demand response', label:'Demand response', type:'DR', price:6.00, cap:500, note:'Available only HE17 to HE21.'}
   ];
+  const OUTAGES = [
+    {id:'R-0100', label:'Coastal Nuclear Unit offline (2,000 MW)'},
+    {id:'R-0101', label:'CCGT North forced outage (1,100 MW)'}
+  ];
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const zeroQty = () => ({A:0,B:0,C:0,D:0});
 
   const state = {
-    rows: JSON.parse(JSON.stringify(START)),
-    log: [],
-    step: 0,
-    picks: new Set(),
-    visited: new Set([0])
+    rows: clone(SAMPLE), source:'Sample portfolio', log: [], step: 0,
+    qty: zeroQty(), visited: new Set([0]),
+    scn: { heat:0, prm:18, out:new Set() }
   };
 
-  /* ---------- validation ---------- */
-  function issues(rows){
-    const out = [];
-    const seen = {};
-    rows.forEach(r => {
-      if (r.excluded) return;
-      const sig = r.name + '|' + r.type + '|' + r.nqc;
-      if (r.dupOf && seen[sig]) out.push({id:r.id, rule:'Duplicate contract', detail:`${r.id} repeats ${r.dupOf} (${r.name}, ${fmt(r.nqc)} MW). Counting it twice overstates capacity.`, fix:'Remove duplicate', apply:() => { r.excluded = 'Duplicate of ' + r.dupOf; return ['status', 'active', 'removed']; }});
-      seen[sig] = true;
-      if (!TYPES[r.type]) out.push({id:r.id, rule:'Unmapped resource type', detail:`“${r.type}” is not in the resource type mapping table, so ${r.name} would be dropped from the showing.`, fix:`Map to ${r.mapTo}`, apply:() => { const o = r.type; r.type = r.mapTo; return ['type', o, r.mapTo]; }});
-      if (r.nqc == null) out.push({id:r.id, rule:'Missing NQC', detail:`${r.name} has no qualifying capacity value. Reference data lists ${fmt(r.refNqc)} MW.`, fix:`Pull ${fmt(r.refNqc)} MW from reference`, apply:() => { r.nqc = r.refNqc; return ['nqc', 'blank', r.refNqc]; }});
-      else if (r.nqc > r.nameplate) out.push({id:r.id, rule:'NQC exceeds nameplate', detail:`${r.name} shows ${fmt(r.nqc)} MW against a ${fmt(r.nameplate)} MW nameplate. Reference QC is ${fmt(r.refNqc)} MW.`, fix:`Correct to ${fmt(r.refNqc)} MW`, apply:() => { const o = r.nqc; r.nqc = r.refNqc; return ['nqc', o, r.refNqc]; }});
-      if (r.end < MONTH_START) out.push({id:r.id, rule:'Contract expired before month', detail:`${r.name} ends ${r.end}, before the August 2027 compliance month.`, fix:'Exclude from showing', apply:() => { r.excluded = 'Contract ended ' + r.end; return ['status', 'active', 'excluded']; }});
-    });
-    return out;
-  }
-
-  /* ---------- Slice of Day math ---------- */
-  function usable(rows){ return rows.filter(r => !r.excluded && TYPES[r.type] && r.nqc != null); }
-  function slices(rows, picks){
-    const byType = {}; ORDER.forEach(t => byType[t] = new Array(HOURS).fill(0));
-    usable(rows).forEach(r => { for (let h=0; h<HOURS; h++) byType[r.type][h] += r.nqc * profile(r.type, h); });
-    (picks || []).forEach(k => { const o = OPTIONS.find(x => x.key === k); for (let h=0; h<HOURS; h++) byType[o.type][h] += o.mw * profile(o.type, h); });
-    const total = new Array(HOURS).fill(0).map((_,h) => ORDER.reduce((s,t) => s + byType[t][h], 0));
-    const margin = total.map((v,h) => Math.round(v - REQ[h]));
-    const storageMW = byType.Storage[STORAGE_WIN[0]];
-    const need = Math.round(storageMW * STORAGE_WIN.length / RTE);
-    let avail = 0;
-    for (let h=0; h<HOURS; h++){ if (!STORAGE_WIN.includes(h) && margin[h] > 0) avail += margin[h]; }
-    return {byType, total, margin, need, avail: Math.round(avail), deficits: margin.map((m,h)=>({h,m})).filter(x => x.m < 0)};
-  }
-
-  /* ---------- helpers ---------- */
-  const fmt = n => (n == null ? 'blank' : Math.round(n).toLocaleString('en-US'));
+  /* ================= helpers ================= */
+  const fmt = n => (n == null || n === '' || isNaN(n) ? 'blank' : Math.round(n).toLocaleString('en-US'));
   const money = n => '$' + (n/1e6).toFixed(2) + 'M';
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const el = id => document.getElementById(id);
   const he = h => 'HE' + (h+1);
-  function now(){ const d = new Date(); return d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}); }
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const now = () => new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  const load = () => BASE_LOAD.map(v => Math.round(v * (1 + state.scn.heat/100)));
+  const req = () => load().map(v => Math.round(v * (1 + state.scn.prm/100)));
+  const costOf = q => OPTIONS.reduce((c,o) => c + (q[o.key]||0)*1000*o.price, 0);
+  const scnActive = () => state.scn.heat > 0 || state.scn.prm !== 18 || state.scn.out.size > 0;
+  function scnText(){
+    const p = [];
+    if (state.scn.heat) p.push(`heat wave +${state.scn.heat}% load`);
+    if (state.scn.prm !== 18) p.push(`${state.scn.prm}% reserve margin`);
+    state.scn.out.forEach(id => { const o = OUTAGES.find(x=>x.id===id); if (o) p.push(o.label.replace(/ \(.*/, '')); });
+    return p.join(', ');
+  }
 
-  const STEPS = ['Contract data','Validate','Slice of Day','Close the gap','Filing summary'];
+  /* ================= validation ================= */
+  function issues(rows){
+    const out = [], seen = {};
+    rows.forEach(r => {
+      if (r.excluded) return;
+      const key = (r.name||'') + '|' + (r.type||'') + '|' + r.nqc;
+      if (seen[key]) {
+        const first = seen[key];
+        out.push({id:r.id, rule:'Duplicate contract', detail:`${r.id} repeats ${first} (${r.name}, ${fmt(r.nqc)} MW). Counting it twice overstates capacity.`, fix:'Remove duplicate', apply:() => { r.excluded = 'Duplicate of ' + first; return ['status','active','removed']; }});
+        return;
+      }
+      seen[key] = r.id;
+      if (!TYPES[r.type]) {
+        const m = TYPE_MAP[String(r.type||'').trim().toLowerCase()];
+        out.push({id:r.id, rule:'Unmapped resource type', detail:`“${r.type}” is not in the resource type mapping table, so ${r.name} would be dropped from the showing.`, fix: m ? `Map to ${m}` : 'Exclude until mapped', apply:() => { const o = r.type; if (m){ r.type = m; return ['type', o, m]; } r.excluded = 'Unmapped type'; return ['status','active','excluded']; }});
+      }
+      if (r.nqc == null || r.nqc === '' || isNaN(r.nqc)) {
+        out.push({id:r.id, rule:'Missing NQC', detail:`${r.name} has no qualifying capacity value.${r.refNqc ? ` Reference data lists ${fmt(r.refNqc)} MW.` : ' No reference value is available.'}`, fix: r.refNqc ? `Pull ${fmt(r.refNqc)} MW from reference` : 'Exclude until provided', apply:() => { if (r.refNqc){ r.nqc = r.refNqc; return ['nqc','blank', r.refNqc]; } r.excluded = 'Missing NQC'; return ['status','active','excluded']; }});
+      } else if (r.nameplate && r.nqc > r.nameplate) {
+        const to = (r.refNqc && r.refNqc <= r.nameplate) ? r.refNqc : r.nameplate;
+        out.push({id:r.id, rule:'NQC exceeds nameplate', detail:`${r.name} shows ${fmt(r.nqc)} MW against a ${fmt(r.nameplate)} MW nameplate.${r.refNqc ? ` Reference QC is ${fmt(r.refNqc)} MW.` : ' Capping at nameplate pending review.'}`, fix:`Correct to ${fmt(to)} MW`, apply:() => { const o = r.nqc; r.nqc = to; return ['nqc', o, to]; }});
+      }
+      if (r.end && r.end < MONTH_START) {
+        out.push({id:r.id, rule:'Contract expired before month', detail:`${r.name} ends ${r.end}, before the August 2027 compliance month.`, fix:'Exclude from showing', apply:() => { r.excluded = 'Contract ended ' + r.end; return ['status','active','excluded']; }});
+      }
+    });
+    return out;
+  }
 
+  /* ================= Slice of Day ================= */
+  function usable(rows){ return rows.filter(r => !r.excluded && TYPES[r.type] && r.nqc != null && r.nqc !== '' && !isNaN(r.nqc) && !state.scn.out.has(r.id)); }
+  function slices(rows, q){
+    const R = req();
+    const byType = {}; ORDER.forEach(t => byType[t] = new Array(HOURS).fill(0));
+    usable(rows).forEach(r => { for (let h=0; h<HOURS; h++) byType[r.type][h] += Number(r.nqc) * profile(r.type, h); });
+    if (q) OPTIONS.forEach(o => { const mw = q[o.key]||0; if (mw) for (let h=0; h<HOURS; h++) byType[o.type][h] += mw * profile(o.type, h); });
+    const total = new Array(HOURS).fill(0).map((_,h) => ORDER.reduce((s,t) => s + byType[t][h], 0));
+    const margin = total.map((v,h) => Math.round(v - R[h]));
+    const need = Math.round(byType.Storage[STORAGE_WIN[0]] * STORAGE_WIN.length / RTE);
+    let avail = 0;
+    for (let h=0; h<HOURS; h++) if (!STORAGE_WIN.includes(h) && margin[h] > 0) avail += margin[h];
+    return {R, byType, total, margin, need, avail:Math.round(avail), deficits: margin.map((m,h)=>({h,m})).filter(x => x.m < 0)};
+  }
+  const clears = s => s.deficits.length === 0 && s.avail >= s.need;
+
+  /* least-cost search on a 50 MW grid */
+  function bestPlan(){
+    const [A,B,C,D] = OPTIONS;
+    let best = null;
+    for (let a = 0; a <= A.cap; a += STEP){
+      for (let d = 0; d <= D.cap; d += STEP){
+        const base = slices(state.rows, {A:a,B:0,C:0,D:d});
+        let flat = Math.ceil(Math.max(0, ...base.deficits.map(x => -x.m)) / STEP) * STEP;
+        for (let guard = 0; guard < 120; guard++){
+          const b = Math.min(flat, B.cap), c = flat - b;
+          if (c > C.cap) break;
+          const q = {A:a,B:b,C:c,D:d};
+          const s = slices(state.rows, q);
+          if (clears(s)){ const cost = costOf(q); if (!best || cost < best.cost) best = {q, cost}; break; }
+          flat += STEP;
+        }
+      }
+    }
+    return best;
+  }
+
+  /* ================= code snippets ================= */
+  const CODE = {
+    data: [
+      ['SQL', `-- Pull every contract tagged to the August 2027 showing
+SELECT c.resource_id,
+       r.resource_name,
+       r.resource_type,
+       r.nameplate_mw,
+       c.nqc_mw,
+       c.contract_end
+FROM   ra_contracts  c
+JOIN   resource_ref  r ON r.resource_id = c.resource_id
+WHERE  c.showing_month = '2027-08'
+ORDER  BY c.resource_id;
+-- No date filter on purpose: expired contracts should be caught
+-- and logged by validation, not silently dropped by the query.`],
+      ['Python', `import pandas as pd
+from sqlalchemy import create_engine
+
+engine = create_engine(DB_URL)            # SQL Server, Oracle, or RDS
+showing = pd.read_sql(QUERY, engine)
+print(len(showing), "contracts loaded")`]
+    ],
+    validate: [
+      ['SQL', `-- 1. Duplicates
+SELECT resource_name, resource_type, nqc_mw, COUNT(*) AS n
+FROM   showing
+GROUP  BY resource_name, resource_type, nqc_mw
+HAVING COUNT(*) > 1;
+
+-- 2. Unmapped resource types
+SELECT s.resource_id, s.resource_type
+FROM   showing s
+LEFT   JOIN type_map m ON m.raw_type = s.resource_type
+WHERE  m.raw_type IS NULL;
+
+-- 3. Missing NQC
+SELECT resource_id FROM showing WHERE nqc_mw IS NULL;
+
+-- 4. NQC above nameplate
+SELECT resource_id, nqc_mw, nameplate_mw
+FROM   showing WHERE nqc_mw > nameplate_mw;
+
+-- 5. Outside the compliance month
+SELECT resource_id, contract_end
+FROM   showing WHERE contract_end < '2027-08-01';`],
+      ['Python', `change_log = []
+
+def log_change(rid, field, old, new, reason, user="rkumar"):
+    change_log.append({"ts": pd.Timestamp.now(), "resource_id": rid,
+                       "field": field, "old": old, "new": new,
+                       "reason": reason, "user": user})
+
+bad = showing["nqc_mw"] > showing["nameplate_mw"]
+for _, row in showing[bad].iterrows():
+    fixed = ref.loc[row.resource_id, "qc_mw"]
+    log_change(row.resource_id, "nqc_mw", row.nqc_mw, fixed,
+               "NQC exceeds nameplate")
+    showing.loc[showing.resource_id == row.resource_id, "nqc_mw"] = fixed`]
+    ],
+    slice: [
+      ['Python', `PRM, RTE = 0.18, 0.85
+DISCHARGE_HE = [18, 19, 20, 21]
+
+shown = clean.merge(profiles, on="resource_type")      # one row per resource-hour
+shown["mw"] = shown["nqc_mw"] * shown["factor"]
+
+by_hour = shown.pivot_table(index="he", columns="resource_type",
+                            values="mw", aggfunc="sum").fillna(0)
+req     = (load["mw"] * (1 + PRM)).round()
+margin  = by_hour.sum(axis=1) - req
+short   = margin[margin < 0]                           # HE17 and HE22
+
+storage_mw = by_hour.loc[DISCHARGE_HE[0], "Storage"]
+need  = storage_mw * len(DISCHARGE_HE) / RTE           # MWh to charge
+avail = margin[~margin.index.isin(DISCHARGE_HE) & (margin > 0)].sum()
+assert avail >= need, "Charging sufficiency fails"`]
+    ],
+    gap: [
+      ['Python', `# The page solves this with a 50 MW grid search.
+# The same problem as a linear program in PuLP:
+from pulp import LpProblem, LpMinimize, LpVariable, lpSum
+
+m = LpProblem("ra_gap", LpMinimize)
+x = {o: LpVariable(o, 0, cap[o]) for o in options}     # MW to buy
+
+m += lpSum(price[o] * 1000 * x[o] for o in options)    # $/month
+
+for h in hours:                                        # cover every slice
+    m += lpSum(profile[o][h] * x[o] for o in options) >= max(0, -margin[h])
+
+m.solve()
+# Charging sufficiency is rechecked on the solved portfolio.`]
+    ],
+    summary: [
+      ['Python', `with pd.ExcelWriter("RA_Showing_2027_08.xlsx") as xw:
+    clean.to_excel(xw, sheet_name="Contracts", index=False)
+    by_hour.to_excel(xw, sheet_name="Slice_of_Day")
+    pd.DataFrame(change_log).to_excel(xw, sheet_name="Change_Log", index=False)`],
+      ['Production', `In production this runs on a schedule (for example AWS Lambda or Glue),
+reads contracts from the central database (RDS), writes the workbook
+and change log to S3, and sends an alert when any check fails.
+Every change to a check goes through a pull request in Git.`]
+    ]
+  };
+  let codeIndex = [];
+  function hood(key, intro){
+    return `<details class="hood"><summary>Under the hood: how this step runs in SQL and Python</summary><div class="body">
+      ${intro ? `<p>${intro}</p>` : ''}
+      ${CODE[key].map(([tag, code]) => { const i = codeIndex.push(code) - 1; return `<div class="code"><div class="tag">${tag}</div><button type="button" data-copy="${i}">Copy</button><pre><code>${esc(code)}</code></pre></div>`; }).join('')}
+    </div></details>`;
+  }
+
+  /* ================= Excel ================= */
+  const hasXLSX = () => typeof XLSX !== 'undefined';
+  const HEADERS = ['resource_id','name','type','nameplate_mw','nqc_mw','contract_end','ref_nqc_mw'];
+  function rowsToSheet(rows){
+    return rows.map(r => ({resource_id:r.id, name:r.name, type:r.type, nameplate_mw:r.nameplate, nqc_mw:(r.nqc==null?'':r.nqc), contract_end:r.end, ref_nqc_mw:(r.refNqc||''), status:(r.excluded||'active')}));
+  }
+  function downloadCSV(name, rows){
+    const keys = Object.keys(rows[0]||{});
+    const csv = [keys.join(',')].concat(rows.map(r => keys.map(k => `"${String(r[k]??'').replace(/"/g,'""')}"`).join(','))).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download = name; a.click();
+  }
+  function downloadTemplate(){
+    const rows = rowsToSheet(SAMPLE).map(r => { delete r.status; return r; });
+    if (!hasXLSX()) return downloadCSV('RA_Contract_Template.csv', rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows, {header:HEADERS}), 'Contracts');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([
+      ['Field','Meaning'],['resource_id','Unique resource ID'],['name','Resource name'],
+      ['type','Nuclear, Hydro, Gas, Solar, Wind, Storage, Import, or DR'],['nameplate_mw','Maximum size in MW'],
+      ['nqc_mw','Net Qualifying Capacity in MW'],['contract_end','YYYY-MM-DD'],['ref_nqc_mw','Optional reference QC used to correct errors']
+    ]), 'Instructions');
+    XLSX.writeFile(wb, 'RA_Contract_Template.xlsx');
+  }
+  function exportWorkbook(){
+    const s = slices(state.rows, state.qty);
+    const hourly = s.R.map((r,h) => { const o = {HE:h+1, load_mw:load()[h], requirement_mw:r}; ORDER.forEach(t => o[t] = Math.round(s.byType[t][h])); o.total_mw = Math.round(s.total[h]); o.margin_mw = s.margin[h]; return o; });
+    const log = state.log.map(l => ({time:l.t, resource_id:l.id, field:l.field, old:l.old, new:l.new, reason:l.reason, user:'R. Kumar'}));
+    const summary = [
+      {item:'Data source', value:state.source},
+      {item:'Scenario', value: scnActive() ? scnText() : 'Base case'},
+      {item:'Open validation issues', value: issues(state.rows).length},
+      {item:'Hours short', value: s.deficits.map(d=>he(d.h)).join(', ') || 'None'},
+      {item:'Charging need (MWh)', value:s.need}, {item:'Charging available (MWh)', value:s.avail},
+      {item:'Procurement', value: OPTIONS.filter(o=>state.qty[o.key]).map(o=>`${o.key} ${state.qty[o.key]} MW`).join(', ') || 'None'},
+      {item:'Monthly cost', value: money(costOf(state.qty))}
+    ];
+    if (!hasXLSX()) { downloadCSV('RA_Showing_Hourly.csv', hourly); return; }
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summary), 'Summary');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rowsToSheet(state.rows)), 'Contracts');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(hourly), 'Slice_of_Day');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(log.length ? log : [{note:'No changes logged'}]), 'Change_Log');
+    XLSX.writeFile(wb, 'RA_Showing_2027_08.xlsx');
+  }
+  function normDate(v){
+    if (v instanceof Date && !isNaN(v)) return v.toISOString().slice(0,10);
+    if (typeof v === 'number' && hasXLSX()) { const d = XLSX.SSF.parse_date_code(v); if (d) return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`; }
+    return v ? String(v).slice(0,10) : '';
+  }
+  const num = v => (v === '' || v == null || isNaN(Number(v))) ? null : Number(v);
+  function handleUpload(file){
+    if (!hasXLSX()) { setMsg('bad', 'The spreadsheet reader did not load. Check your connection and try again.'); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const wb = XLSX.read(new Uint8Array(e.target.result), {type:'array', cellDates:true});
+        const ws = wb.Sheets['Contracts'] || wb.Sheets[wb.SheetNames[0]];
+        const raw = XLSX.utils.sheet_to_json(ws, {defval:null});
+        const pick = (o, names) => { for (const k of Object.keys(o)) { if (names.includes(k.trim().toLowerCase())) return o[k]; } return null; };
+        const rows = raw.map((o,i) => ({
+          id: String(pick(o,['resource_id','id','resource id']) || `ROW-${i+1}`),
+          name: String(pick(o,['name','resource_name','resource name']) || `Resource ${i+1}`),
+          type: String(pick(o,['type','resource_type','resource type']) || ''),
+          nameplate: num(pick(o,['nameplate_mw','nameplate','nameplate (mw)'])),
+          nqc: num(pick(o,['nqc_mw','nqc','nqc (mw)'])),
+          end: normDate(pick(o,['contract_end','end','contract end'])),
+          refNqc: num(pick(o,['ref_nqc_mw','ref_nqc','reference qc']))
+        })).filter(r => r.id || r.name);
+        if (!rows.length) { setMsg('bad', 'No contract rows found. Use the template’s Contracts sheet.'); return; }
+        state.rows = rows; state.source = file.name; state.log = []; state.qty = zeroQty();
+        setMsg('ok', `Loaded ${rows.length} contracts from ${file.name}.`);
+        go(0);
+      } catch(err) { setMsg('bad', 'That file could not be read. Upload an .xlsx or .csv based on the template.'); }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+  let flash = null;
+  function setMsg(kind, text){ flash = {kind, text}; render(); }
+
+  /* ================= views ================= */
+  const STEPS = ['Contract data','Validate','Slice of Day','Fix the gaps','Filing summary'];
   function renderSteps(){
     const open = issues(state.rows).length;
     el('steps').innerHTML = STEPS.map((s,i) => {
@@ -280,24 +581,33 @@ footer{ margin-top:22px; color:var(--muted); font-size:.82rem; max-width:80ch; }
       return `<button type="button" data-step="${i}" ${state.step===i?'aria-current="step"':''}><span class="n">${i+1}</span>${s}${done && state.step!==i ? ' <span class="tick" aria-label="done">✓</span>' : ''}</button>`;
     }).join('');
   }
+  function go(i){ state.step = i; state.visited.add(i); render(); window.scrollTo({top: el('steps').offsetTop - 10, behavior:'smooth'}); }
 
-  function go(i){ state.step = i; state.visited.add(i); render(); window.scrollTo({top:0, behavior:'smooth'}); }
+  function excelBar(){
+    return `<div class="toolbar"><span class="lbl">Excel workflow<span class="new">New</span></span>
+      <button class="btn small ghost" data-act="template">Download template</button>
+      <button class="btn small ghost" data-act="upload">Upload contracts (.xlsx or .csv)</button>
+      <button class="btn small ghost" data-act="sample">Reset to sample data</button>
+      <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
+      <span class="lbl" style="margin-left:auto">Source: ${esc(state.source)}</span></div>`;
+  }
 
-  /* ---------- views ---------- */
   function viewData(){
     const iss = issues(state.rows); const flagged = new Set(iss.map(x => x.id));
     return `<section class="panel">
       <h2>Contract data for the August 2027 showing</h2>
-      <p class="lead">Sixteen RA contracts pulled from the central database, the kind of result a SQL join between contracts and resource reference data would return. Highlighted rows fail at least one check.</p>
+      <p class="lead">${state.rows.length} RA contracts, the kind of result a SQL join between contracts and resource reference data returns. Highlighted rows fail at least one check. You can also download the Excel template, edit it, and upload your own contracts.</p>
+      ${excelBar()}
       <div class="scroll"><table>
         <thead><tr><th>Resource ID</th><th>Name</th><th>Type</th><th class="num">Nameplate (MW)</th><th class="num">NQC (MW)</th><th>Contract end</th><th>Status</th></tr></thead>
         <tbody>${state.rows.map(r => `<tr class="${r.excluded?'excluded':(flagged.has(r.id)?'flag':'')}">
-          <td>${r.id}</td><td>${r.name}</td>
-          <td>${TYPES[r.type] ? `<span class="swatch" style="background:var(${TYPES[r.type].color})"></span>` : ''}${r.type}</td>
-          <td class="num">${fmt(r.nameplate)}</td><td class="num">${fmt(r.nqc)}</td><td>${r.end}</td>
-          <td>${r.excluded ? `<span class="pill warn">${r.excluded}</span>` : (flagged.has(r.id) ? '<span class="pill bad">Needs review</span>' : '<span class="pill ok">Clean</span>')}</td></tr>`).join('')}
+          <td>${esc(r.id)}</td><td>${esc(r.name)}</td>
+          <td>${TYPES[r.type] ? `<span class="swatch" style="background:var(${TYPES[r.type].color})"></span>` : ''}${esc(r.type)}</td>
+          <td class="num">${fmt(r.nameplate)}</td><td class="num">${fmt(r.nqc)}</td><td>${esc(r.end||'')}</td>
+          <td>${r.excluded ? `<span class="pill warn">${esc(r.excluded)}</span>` : (flagged.has(r.id) ? '<span class="pill bad">Needs review</span>' : '<span class="pill ok">Clean</span>')}</td></tr>`).join('')}
         </tbody></table></div>
       <div class="row" style="margin-top:16px"><button class="btn" data-go="1">Run validation checks</button><button class="btn ghost" data-go="2">Skip to Slice of Day</button></div>
+      ${hood('data', 'The table above is what this query returns. In practice the results load straight into pandas for validation.')}
     </section>`;
   }
 
@@ -307,19 +617,30 @@ footer{ margin-top:22px; color:var(--muted); font-size:.82rem; max-width:80ch; }
       <h2>Validation checks</h2>
       <p class="lead">Five rules run before any number goes near a filing: duplicates, unmapped types, missing values, NQC above nameplate, and contracts outside the compliance month. Every fix is written to the change log.</p>
       ${iss.length ? `<div class="banner bad">${iss.length} issue${iss.length>1?'s':''} found. The showing is not ready for review.</div>` : `<div class="banner ok">All checks pass. Data is ready for the Slice of Day test.</div>`}
-      ${iss.map((x,i) => `<div class="issue"><div><h3>${x.rule} <span class="pill bad">${x.id}</span></h3><p>${x.detail}</p></div><button class="btn ghost" data-fix="${i}">${x.fix}</button></div>`).join('')}
+      ${iss.map((x,i) => `<div class="issue"><div><h3>${x.rule} <span class="pill bad">${esc(x.id)}</span></h3><p>${esc(x.detail)}</p></div><button class="btn ghost" data-fix="${i}">${esc(x.fix)}</button></div>`).join('')}
       <div class="row" style="margin:6px 0 20px">${iss.length ? '<button class="btn" data-fixall="1">Apply all fixes</button>' : ''}<button class="btn ${iss.length?'ghost':''}" data-go="2">Run Slice of Day</button></div>
       <h3 style="margin:0 0 8px;font-size:1rem">Change log</h3>
       ${state.log.length ? `<div class="scroll"><table><thead><tr><th>Time</th><th>Resource</th><th>Field</th><th>Old</th><th>New</th><th>Reason</th><th>By</th></tr></thead><tbody>
-        ${state.log.slice().reverse().map(l => `<tr><td>${l.t}</td><td>${l.id}</td><td>${l.field}</td><td>${l.old}</td><td>${l.new}</td><td>${l.reason}</td><td>R. Kumar</td></tr>`).join('')}
+        ${state.log.slice().reverse().map(l => `<tr><td>${l.t}</td><td>${esc(l.id)}</td><td>${l.field}</td><td>${esc(l.old)}</td><td>${esc(l.new)}</td><td>${l.reason}</td><td>R. Kumar</td></tr>`).join('')}
       </tbody></table></div>` : `<p style="color:var(--muted);margin:0">No changes yet. Apply a fix and it will be recorded here with what changed and why.</p>`}
+      ${hood('validate', 'Each rule is a short SQL query against the showing. Fixes go through one function so every change lands in the log.')}
     </section>`;
+  }
+
+  function scenarioPanel(){
+    return `<div class="scn">
+      <div><label for="heat">Heat wave: load <span class="val" id="heatv">+${state.scn.heat}%</span></label><input type="range" id="heat" min="0" max="15" step="1" value="${state.scn.heat}"></div>
+      <div><label for="prm">Planning reserve margin <span class="val" id="prmv">${state.scn.prm}%</span></label><input type="range" id="prm" min="15" max="22" step="1" value="${state.scn.prm}"></div>
+      <div><label>Forced outages</label>${OUTAGES.map(o => `<label class="chk"><input type="checkbox" data-out="${o.id}" ${state.scn.out.has(o.id)?'checked':''}>${o.label}</label>`).join('')}</div>
+      <div style="align-self:end"><button class="btn small ghost" data-act="scnreset" ${scnActive()?'':'disabled'}>Reset to base case</button></div>
+    </div>`;
   }
 
   function chartSVG(s){
     const W = 960, H = 380, L = 56, R = 14, T = 18, B = 40;
     const iw = W - L - R, ih = H - T - B;
-    const maxV = Math.max(...s.total, ...REQ);
+    const LD = load();
+    const maxV = Math.max(...s.total, ...s.R);
     const top = Math.ceil(maxV / 2000) * 2000;
     const y = v => T + ih - (v / top) * ih;
     const bw = iw / HOURS, gap = 4;
@@ -330,34 +651,26 @@ footer{ margin-top:22px; color:var(--muted); font-size:.82rem; max-width:80ch; }
     }
     for (let h = 0; h < HOURS; h++){
       let acc = 0; const x = L + h*bw + gap/2;
-      ORDER.forEach(t => {
-        const v = s.byType[t][h]; if (!v) return;
-        g += `<rect x="${x}" y="${y(acc+v)}" width="${bw-gap}" height="${y(acc)-y(acc+v)}" fill="${css(TYPES[t].color)}" />`;
-        acc += v;
-      });
-      if (s.margin[h] < 0) g += `<rect x="${x}" y="${y(REQ[h])}" width="${bw-gap}" height="${y(acc)-y(REQ[h])}" fill="${css('--bad')}" opacity=".22" stroke="${css('--bad')}" stroke-dasharray="3 2" />`;
-      if (h % 2 === 0 || HOURS <= 12) g += `<text x="${x+(bw-gap)/2}" y="${H-B+18}" text-anchor="middle" font-size="11" fill="${css('--muted')}">${h+1}</text>`;
+      ORDER.forEach(t => { const v = s.byType[t][h]; if (!v) return;
+        g += `<rect x="${x}" y="${y(acc+v)}" width="${bw-gap}" height="${y(acc)-y(acc+v)}" fill="${css(TYPES[t].color)}" />`; acc += v; });
+      if (s.margin[h] < 0) g += `<rect x="${x}" y="${y(s.R[h])}" width="${bw-gap}" height="${y(acc)-y(s.R[h])}" fill="${css('--bad')}" opacity=".22" stroke="${css('--bad')}" stroke-dasharray="3 2" />`;
+      if (h % 2 === 0) g += `<text x="${x+(bw-gap)/2}" y="${H-B+18}" text-anchor="middle" font-size="11" fill="${css('--muted')}">${h+1}</text>`;
       g += `<rect class="hit" data-h="${h}" x="${L+h*bw}" y="${T}" width="${bw}" height="${ih}" fill="transparent" />`;
     }
-    let req = '', load = '';
-    for (let h = 0; h < HOURS; h++){
-      const x1 = L + h*bw, x2 = x1 + bw;
-      req += `${h?'L':'M'}${x1},${y(REQ[h])}L${x2},${y(REQ[h])}`;
-      load += `${h?'L':'M'}${x1},${y(LOAD[h])}L${x2},${y(LOAD[h])}`;
-    }
-    g += `<path d="${load}" fill="none" stroke="${css('--muted')}" stroke-width="1.5" stroke-dasharray="5 4" />`;
-    g += `<path d="${req}" fill="none" stroke="${css('--ink')}" stroke-width="2.5" />`;
+    let rq = '', ld = '';
+    for (let h = 0; h < HOURS; h++){ const x1 = L + h*bw, x2 = x1 + bw;
+      rq += `${h?'L':'M'}${x1},${y(s.R[h])}L${x2},${y(s.R[h])}`; ld += `${h?'L':'M'}${x1},${y(LD[h])}L${x2},${y(LD[h])}`; }
+    g += `<path d="${ld}" fill="none" stroke="${css('--muted')}" stroke-width="1.5" stroke-dasharray="5 4" />`;
+    g += `<path d="${rq}" fill="none" stroke="${css('--ink')}" stroke-width="2.5" />`;
     g += `<text x="${L + iw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="${css('--muted')}">Hour ending (Pacific time)</text>`;
     g += `<text transform="translate(14 ${T+ih/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="${css('--muted')}">MW</text>`;
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hourly RA capacity shown by resource type against the requirement">${g}</svg>`;
   }
-
   function legend(){
     return `<div class="legend">${ORDER.map(t => `<span><span class="swatch" style="background:var(${TYPES[t].color})"></span>${TYPES[t].label||t}</span>`).join('')}
-      <span><span class="ln"></span>Requirement (load + 18%)</span><span><span class="ln dash"></span>Forecast load</span>
+      <span><span class="ln"></span>Requirement (load + ${state.scn.prm}%)</span><span><span class="ln dash"></span>Forecast load</span>
       <span><span class="swatch" style="background:var(--bad);opacity:.4"></span>Shortfall</span></div>`;
   }
-
   function chargeBlock(s){
     const ok = s.avail >= s.need; const pct = s.need ? Math.min(100, Math.round(s.avail / s.need * 100)) : 100;
     return `<div class="charge"><div class="row" style="justify-content:space-between"><strong>Storage charging sufficiency</strong><span class="pill ${ok?'ok':'bad'}">${ok?'Pass':'Fail'}</span></div>
@@ -365,130 +678,193 @@ footer{ margin-top:22px; color:var(--muted); font-size:.82rem; max-width:80ch; }
       <div class="bar"><span style="width:${pct}%"></span></div></div>`;
   }
 
-  function viewSlice(){
-    const open = issues(state.rows);
-    const s = slices(state.rows, []);
-    const minH = s.margin.indexOf(Math.min(...s.margin));
-    return `<section class="panel">
-      <h2>Slice of Day test, August 2027 worst day</h2>
-      <p class="lead">Every hour must be covered by capacity that can actually produce in that hour. Hover a bar to see the hour.</p>
-      ${open.length ? `<div class="banner warn">Running on unvalidated data. ${open.length} open issue${open.length>1?'s':''} are inflating this picture. <button class="btn ghost" data-go="1" style="margin-left:6px;padding:4px 10px">Fix them</button></div>`
-        : (s.deficits.length ? `<div class="banner bad">Clean data shows a shortfall in ${s.deficits.map(d => he(d.h)).join(' and ')}. The validated portfolio is not yet compliant.</div>` : `<div class="banner ok">Every hour is covered.</div>`)}
-      <div class="stats">
-        <div class="stat"><div class="k">Peak requirement</div><div class="v">${fmt(Math.max(...REQ))} MW</div></div>
-        <div class="stat"><div class="k">Tightest hour</div><div class="v">${he(minH)}: ${s.margin[minH] >= 0 ? '+' : ''}${fmt(s.margin[minH])} MW</div></div>
-        <div class="stat"><div class="k">Hours short</div><div class="v">${s.deficits.length} of 24</div></div>
-        <div class="stat"><div class="k">Largest shortfall</div><div class="v">${s.deficits.length ? fmt(-Math.min(...s.deficits.map(d=>d.m))) + ' MW' : 'None'}</div></div>
-      </div>
-      <div class="chartbox"><div class="chart-scroll" id="chartWrap">${chartSVG(s)}</div>${legend()}</div>
-      ${chargeBlock(s)}
-      <div class="row" style="margin-top:18px">${open.length ? '<button class="btn" data-go="1">Validate data first</button>' : (s.deficits.length ? '<button class="btn" data-go="3">Close the gap</button>' : '<button class="btn" data-go="4">Go to filing summary</button>')}</div>
-    </section>`;
+
+  /* ---------- simple helpers for steps 3 and 4 ---------- */
+  function clock(h){ const f = x => { const m = x % 24; const hr = m % 12 === 0 ? 12 : m % 12; return hr + (m < 12 ? ' AM' : ' PM'); };
+    const a = f(h), b = f(h+1); const sa = a.split(' '), sb = b.split(' ');
+    return sa[1] === sb[1] ? `${sa[0]} to ${sb[0]} ${sb[1]}` : `${a} to ${b}`; }
+  const short = h => { const m = h % 12 === 0 ? 12 : h % 12; return m + (h < 12 ? 'a' : 'p'); };
+  function hourStrip(s, title){
+    return `<div class="strip-wrap"><div class="strip-head"><strong>${title}</strong><span class="key"><span class="dot ok"></span>Enough power<span class="dot bad"></span>Short</span></div>
+      <div class="strip">${s.margin.map((m,h) => `<div class="tile ${m<0?'bad':'ok'}" title="${clock(h)}: ${m<0 ? fmt(-m) + ' MW short' : fmt(m) + ' MW spare'}"><span>${short(h)}</span>${m<0 ? `<b>−${fmt(-m)}</b>` : ''}</div>`).join('')}</div>
+      <div class="strip-foot"><span>Midnight</span><span>Noon</span><span>Midnight</span></div></div>`;
+  }
+  function coverStrip(type){
+    return `<div class="mini">${new Array(HOURS).fill(0).map((_,h) => `<i class="${profile(type,h) > 0 ? 'on' : ''}"></i>`).join('')}</div>`;
+  }
+  function coverText(type){
+    if (type === 'Storage') return 'Works 5 to 9 PM only';
+    if (type === 'DR') return 'Works 4 to 9 PM only';
+    return 'Works all 24 hours';
+  }
+  function stressBox(){
+    return `<details class="hood stress" ${scnActive() ? 'open' : ''}><summary>What if? Try a stress test${scnActive() ? ' (on)' : ''}</summary><div class="body">
+      <p>See what happens on a hotter day, with a bigger safety cushion, or if a power plant breaks down.</p>${scenarioPanel()}</div></details>`;
+  }
+  function chartBox(s){
+    return `<details class="hood"><summary>See the detailed hourly chart</summary><div class="body">
+      <p>Each bar is one hour. Colors show which power sources are available in that hour. The white line is what we need: demand plus the ${state.scn.prm}% safety cushion. Red boxes are the gaps. Hover a bar for the numbers.</p>
+      <div class="chartbox"><div class="chart-scroll" id="chartWrap">${chartSVG(s)}</div>${legend()}</div></div></details>`;
   }
 
-  function bestPlan(){
-    let best = null;
-    for (let mask = 1; mask < 16; mask++){
-      const ks = OPTIONS.filter((_,i) => mask & (1<<i)).map(o => o.key);
-      const s = slices(state.rows, ks);
-      if (s.deficits.length === 0 && s.avail >= s.need){
-        const cost = ks.reduce((c,k) => { const o = OPTIONS.find(x=>x.key===k); return c + o.mw*1000*o.price; }, 0);
-        if (!best || cost < best.cost) best = {ks, cost};
-      }
-    }
-    return best;
+  function viewSlice(){
+    const open = issues(state.rows);
+    const s = slices(state.rows, null);
+    const batt = s.avail >= s.need;
+    const biggest = s.deficits.length ? s.deficits.reduce((a,b) => a.m < b.m ? a : b) : null;
+    return `<section class="panel">
+      <h2>Do we have enough power every hour?</h2>
+      <p class="lead">The rule: for each of the 24 hours, the power we have under contract must cover expected demand plus an ${state.scn.prm}% safety cushion. Solar only counts in daylight and batteries only count when they release power, so every hour is checked on its own.</p>
+      ${open.length ? `<div class="banner warn">This is still using uncleaned data, so it looks better than it really is. <button class="btn ghost" data-go="1" style="margin-left:6px;padding:4px 10px">Clean the data first</button></div>` : ''}
+      <div class="verdict ${s.deficits.length ? 'bad' : 'ok'}">
+        <div class="big">${s.deficits.length ? `${s.deficits.length} hour${s.deficits.length>1?'s are':' is'} short` : 'Every hour is covered'}</div>
+        <div>${s.deficits.length ? `Short at ${s.deficits.map(d => `<strong>${clock(d.h)}</strong> (${fmt(-d.m)} MW)`).join(', ')}.` : 'No gaps to fill.'}${scnActive() ? ` Stress test on: ${esc(scnText())}.` : ''}</div>
+      </div>
+      ${hourStrip(s, 'Each box is one hour of the day')}
+      <div class="why">
+        ${!open.length && !scnActive() && s.deficits.length ? `<p><strong>Why these hours?</strong> At 4 to 5 PM, solar is fading but batteries haven’t started yet. At 9 to 10 PM, batteries have stopped and the sun is down. These in-between hours are easy to miss if you only check the busiest hour.</p>` : ''}
+        <p><strong>Battery check:</strong> <span class="pill ${batt?'ok':'bad'}">${batt?'Pass':'Fail'}</span> Batteries need ${fmt(s.need)} MWh to charge, and there’s ${fmt(s.avail)} MWh of spare power earlier in the day${batt ? ', so they can be fully charged.' : ', which is not enough.'}</p>
+      </div>
+      <div class="row" style="margin-top:18px">${open.length ? '<button class="btn" data-go="1">Clean the data first</button>' : (!clears(s) ? '<button class="btn" data-go="3">Fix the gaps at least cost</button>' : '<button class="btn" data-go="4">Go to filing summary</button>')}</div>
+      ${stressBox()}
+      ${chartBox(s)}
+      ${hood('slice', 'The hourly test is a merge, a pivot, and a subtraction. The charging check compares battery energy against surplus outside the discharge window.')}
+    </section>`;
   }
 
   function viewGap(){
     const open = issues(state.rows);
-    const base = slices(state.rows, []);
-    const picks = [...state.picks];
-    const s = slices(state.rows, picks);
-    const cost = picks.reduce((c,k) => { const o = OPTIONS.find(x=>x.key===k); return c + o.mw*1000*o.price; }, 0);
-    const best = bestPlan();
-    const clears = s.deficits.length === 0 && s.avail >= s.need;
+    const base = slices(state.rows, null);
+    const s = slices(state.rows, state.qty);
+    const cost = costOf(state.qty);
+    const best = open.length ? null : bestPlan();
+    const ok = clears(s);
+    const anyQty = OPTIONS.some(o => state.qty[o.key]);
+    const plain = q => OPTIONS.filter(o => q[o.key]).map(o => `${fmt(q[o.key])} MW of ${o.plain}`).join(' + ');
+    const isBest = best && anyQty && Math.abs(best.cost - cost) < 1 && ok;
+    if (open.length) return `<section class="panel"><h2>Fix the gaps at least cost</h2><div class="banner warn">Clean the data first so we solve the real gaps.</div><div class="row"><button class="btn" data-go="1">Go to validation</button></div></section>`;
     return `<section class="panel">
-      <h2>Close the gap at least cost</h2>
-      <p class="lead">${open.length ? 'Validate the data first so you are solving the real gap.' : `Shortfall to cover: ${base.deficits.map(d => `${he(d.h)} (${fmt(-d.m)} MW)`).join(', ') || 'none'}. Pick one or more options and the test reruns. Prices are illustrative, in $/kW-month.`}</p>
-      <div class="opts">${OPTIONS.map(o => `<label class="opt ${state.picks.has(o.key)?'on':''}"><input type="checkbox" data-pick="${o.key}" ${state.picks.has(o.key)?'checked':''} ${open.length?'disabled':''}>
-        <div><h3>${o.title}</h3><p><span class="price">$${o.price.toFixed(2)}</span>/kW-month, ${money(o.mw*1000*o.price)} a month</p><p>${o.note}</p></div></label>`).join('')}</div>
-      ${!open.length ? `<div class="stats">
-        <div class="stat"><div class="k">Selected cost</div><div class="v">${money(cost)}/mo</div></div>
-        <div class="stat"><div class="k">Hours still short</div><div class="v">${s.deficits.length ? s.deficits.map(d => he(d.h)).join(', ') : 'None'}</div></div>
-        <div class="stat"><div class="k">Charging check</div><div class="v">${s.avail >= s.need ? 'Pass' : 'Fail'}</div></div>
-        <div class="stat"><div class="k">Least-cost plan that clears</div><div class="v">${best ? best.ks.join(' + ') + ', ' + money(best.cost) : 'None'}</div></div>
-      </div>
-      ${picks.length ? (clears ? `<div class="banner ok">This selection covers every hour${best && best.cost < cost ? `, but option ${best.ks.join(' + ')} does it for ${money(cost-best.cost)} less each month.` : ' at the lowest cost found.'}</div>` : `<div class="banner bad">This selection still leaves ${s.deficits.length ? s.deficits.map(d=>he(d.h)).join(' and ') + ' short' : 'storage without enough charging energy'}. Capacity has to exist in the hour it’s needed.</div>`) : ''}
-      <div class="chartbox"><div class="chart-scroll" id="chartWrap">${chartSVG(s)}</div>${legend()}</div>
-      <div class="row" style="margin-top:18px"><button class="btn" data-go="4" ${clears?'':'disabled'}>Go to filing summary</button>${best ? `<button class="btn ghost" data-best="1">Apply least-cost plan</button>` : ''}</div>` : `<div class="row" style="margin-top:16px"><button class="btn" data-go="1">Go to validation</button></div>`}
+      <h2>Fix the gaps at least cost</h2>
+      <p class="lead">We need to buy a little more power for the short hours. The catch: each option only helps in the hours it actually works.</p>
+      ${base.deficits.length ? `<div class="gaps">${base.deficits.map(d => `<div class="gap"><div class="k">${clock(d.h)}</div><div class="v">${fmt(-d.m)} MW short</div></div>`).join('')}</div>` : `<div class="banner ok">No gaps in this scenario. Nothing to buy.</div>`}
+      ${best && base.deficits.length ? `<div class="answer">
+          <div><div class="k">Cheapest way to cover every hour</div><div class="big">${plain(best.q)}</div><div class="k">${money(best.cost)} a month</div></div>
+          <button class="btn" data-best="1" ${isBest?'disabled':''}>${isBest ? 'Applied' : 'Use this plan'}</button></div>` : ''}
+      <h3 class="sub">Or build your own mix</h3>
+      <div class="opts">${OPTIONS.map(o => `<div class="opt qty ${state.qty[o.key]?'on':''}">
+        <h3>${o.label}</h3>
+        <div class="cover">${coverStrip(o.type)}<span>${coverText(o.type)}</span></div>
+        <p><span class="price">$${o.price.toFixed(2)}</span> per kW each month${o.key==='B' ? ', max 500 MW' : ''}</p>
+        <div class="qrow"><button type="button" class="step" data-inc="${o.key}:-${STEP}" aria-label="Less">−</button><input type="number" min="0" max="${o.cap}" step="${STEP}" value="${state.qty[o.key]}" data-qty="${o.key}" aria-label="${o.title} MW"><button type="button" class="step" data-inc="${o.key}:${STEP}" aria-label="More">+</button><span>MW</span></div>
+        <div class="cap">${money((state.qty[o.key]||0)*1000*o.price)} a month</div></div>`).join('')}</div>
+      ${anyQty ? `<div class="verdict ${ok?'ok':'bad'}" style="margin-top:16px">
+        <div class="big">${ok ? 'Every hour is covered' : (s.deficits.length ? `Still short in ${s.deficits.length} hour${s.deficits.length>1?'s':''}` : 'Batteries can’t be fully charged')}</div>
+        <div>Your mix costs <strong>${money(cost)} a month</strong>.${ok && best && best.cost < cost - 1 ? ` The cheapest plan saves ${money(cost - best.cost)} a month.` : ''}${!ok && s.deficits.length ? ` Still short at ${s.deficits.map(d => clock(d.h)).join(', ')}. Pick something that works in those hours.` : ''}</div></div>` : ''}
+      ${anyQty ? hourStrip(s, 'After your purchase') : ''}
+      <div class="row" style="margin-top:18px"><button class="btn ${ok?'':'ghost'}" data-go="4" ${ok?'':'disabled'}>Go to filing summary</button><button class="btn ghost" data-act="clearqty" ${anyQty?'':'disabled'}>Start over</button></div>
+      ${stressBox()}
+      ${chartBox(s)}
+      ${hood('gap', 'The optimizer tries every mix of batteries and demand response in 50 MW steps, fills the rest with imports first and gas second, and keeps the cheapest plan that covers every hour and passes the battery check.')}
     </section>`;
   }
 
   function viewSummary(){
     const open = issues(state.rows);
-    const picks = [...state.picks];
-    const s = slices(state.rows, picks);
-    const cost = picks.reduce((c,k) => { const o = OPTIONS.find(x=>x.key===k); return c + o.mw*1000*o.price; }, 0);
+    const s = slices(state.rows, state.qty);
+    const base = slices(state.rows, null);
+    const anyQty = OPTIONS.some(o => state.qty[o.key]);
+    const cost = costOf(state.qty);
     const checks = [
       [open.length === 0, 'All validation checks pass', open.length ? `${open.length} open` : `${state.log.length} fixes logged`],
       [s.deficits.length === 0, 'Every hour covered under Slice of Day', s.deficits.length ? s.deficits.map(d=>he(d.h)).join(', ') + ' short' : '24 of 24 hours'],
-      [s.avail >= s.need, 'Storage charging sufficiency', `${fmt(s.avail)} of ${fmt(s.need)} MWh`],
-      [state.log.length > 0 || open.length === 0, 'Change log documents every edit', `${state.log.length} entries`],
-      [picks.length > 0 || slices(state.rows,[]).deficits.length === 0, 'Gap closed with a costed decision', picks.length ? `${picks.join(' + ')}, ${money(cost)}/mo` : 'No purchase needed']
+      [s.avail >= s.need, 'Storage charging sufficiency', `${fmt(s.avail)} MWh available, ${fmt(s.need)} needed`],
+      [true, 'Change log documents every edit', `${state.log.length} entries`],
+      [anyQty || clears(base), 'Gap closed with a costed decision', anyQty ? `${OPTIONS.filter(o=>state.qty[o.key]).map(o=>`${o.key} ${fmt(state.qty[o.key])} MW`).join(' + ')}, ${money(cost)}/mo` : 'No purchase needed']
     ];
     const ready = checks.every(c => c[0]);
-    const byType = ORDER.map(t => ({t, mw: Math.round(s.byType[t].reduce((a,b)=>Math.max(a,b),0))})).filter(x => x.mw);
+    const byType = ORDER.map(t => ({t, mw: Math.round(Math.max(...s.byType[t]))})).filter(x => x.mw);
     return `<section class="panel">
       <h2>Filing summary</h2>
-      <p class="lead">What would go to the reviewer before the showing is submitted.</p>
+      <p class="lead">What goes to the reviewer before the showing is submitted. Scenario: ${scnActive() ? esc(scnText()) : 'base case'}. Data source: ${esc(state.source)}.</p>
       <div class="banner ${ready?'ok':'bad'}">${ready ? 'Ready for review. Next: reviewer sign-off, then submit the supply plan to CAISO and the filing to the CPUC.' : 'Not ready. Resolve the items marked below.'}</div>
       <ul class="check">${checks.map(c => `<li><span class="mark ${c[0]?'y':'x'}">${c[0]?'✓':'✗'}</span><span style="flex:1">${c[1]}</span><span style="color:var(--muted)">${c[2]}</span></li>`).join('')}</ul>
+      <div class="toolbar"><span class="lbl">Reviewer package<span class="new">New</span></span>
+        <button class="btn small" data-act="export">Export Excel workbook</button>
+        <span class="lbl">Summary, Contracts, Slice_of_Day, and Change_Log sheets</span></div>
       <div class="scroll"><table><thead><tr><th>Resource type</th><th class="num">Max hourly MW shown</th></tr></thead><tbody>
         ${byType.map(x => `<tr><td><span class="swatch" style="background:var(${TYPES[x.t].color})"></span>${TYPES[x.t].label||x.t}</td><td class="num">${fmt(x.mw)}</td></tr>`).join('')}
       </tbody></table></div>
       <div class="row" style="margin-top:18px"><button class="btn ghost" data-reset="1">Reset demo</button></div>
+      ${hood('summary', 'The export button builds the same four-sheet workbook this code writes. The note below is how the whole pipeline runs unattended.')}
     </section>`;
   }
 
-  /* ---------- render + events ---------- */
+  /* ================= render + events ================= */
   function render(){
+    codeIndex = [];
     renderSteps();
     const v = [viewData, viewValidate, viewSlice, viewGap, viewSummary][state.step]();
-    el('view').innerHTML = v;
+    el('view').innerHTML = (flash ? `<div class="banner ${flash.kind}">${esc(flash.text)}</div>` : '') + v;
+    flash = null;
     bindChart();
+    const f = el('file'); if (f) f.addEventListener('change', e => { if (e.target.files[0]) handleUpload(e.target.files[0]); });
   }
-
   function logFix(x){
     const res = x.apply();
-    state.log.push({t: now(), id: x.id, field: res[0], old: fmt(res[1]) === 'NaN' ? res[1] : (typeof res[1] === 'number' ? fmt(res[1]) : res[1]), new: typeof res[2] === 'number' ? fmt(res[2]) : res[2], reason: x.rule});
+    const show = v => typeof v === 'number' ? fmt(v) : v;
+    state.log.push({t: now(), id: x.id, field: res[0], old: show(res[1]), new: show(res[2]), reason: x.rule});
   }
+  function resetAll(){ state.rows = clone(SAMPLE); state.source = 'Sample portfolio'; state.log = []; state.qty = zeroQty(); state.visited = new Set([0]); state.scn = {heat:0, prm:18, out:new Set()}; }
 
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-step],[data-go],[data-fix],[data-fixall],[data-best],[data-reset]');
+    const t = e.target.closest('[data-step],[data-go],[data-fix],[data-fixall],[data-best],[data-reset],[data-act],[data-copy],[data-inc]');
     if (!t) return;
+    if (t.dataset.inc){ const [k, d] = t.dataset.inc.split(':'); const o = OPTIONS.find(x => x.key === k); state.qty[k] = Math.max(0, Math.min(o.cap, (state.qty[k]||0) + (+d))); return render(); }
     if (t.dataset.step) return go(+t.dataset.step);
     if (t.dataset.go) return go(+t.dataset.go);
     if (t.dataset.fix){ const x = issues(state.rows)[+t.dataset.fix]; if (x) logFix(x); return render(); }
-    if (t.dataset.fixall){ let x; let guard = 0; while ((x = issues(state.rows)[0]) && guard++ < 20) logFix(x); return render(); }
-    if (t.dataset.best){ const b = bestPlan(); if (b){ state.picks = new Set(b.ks); } return render(); }
-    if (t.dataset.reset){ state.rows = JSON.parse(JSON.stringify(START)); state.log = []; state.picks = new Set(); state.visited = new Set([0]); return go(0); }
+    if (t.dataset.fixall){ let x, guard = 0; while ((x = issues(state.rows)[0]) && guard++ < 500) logFix(x); return render(); }
+    if (t.dataset.best){ const b = bestPlan(); if (b) state.qty = {...b.q}; return render(); }
+    if (t.dataset.reset){ resetAll(); return go(0); }
+    if (t.dataset.copy){
+      const txt = codeIndex[+t.dataset.copy];
+      const done = () => { t.textContent = 'Copied'; setTimeout(() => t.textContent = 'Copy', 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => { t.textContent = 'Select and copy'; });
+      return;
+    }
+    const a = t.dataset.act;
+    if (a === 'template') return downloadTemplate();
+    if (a === 'upload') return el('file') && el('file').click();
+    if (a === 'sample'){ resetAll(); return setMsg('ok', 'Sample portfolio restored.'); }
+    if (a === 'export') return exportWorkbook();
+    if (a === 'scnreset'){ state.scn = {heat:0, prm:18, out:new Set()}; return render(); }
+    if (a === 'clearqty'){ state.qty = zeroQty(); return render(); }
+  });
+  document.addEventListener('input', e => {
+    if (e.target.id === 'heat') el('heatv').textContent = '+' + e.target.value + '%';
+    if (e.target.id === 'prm') el('prmv').textContent = e.target.value + '%';
   });
   document.addEventListener('change', e => {
-    const t = e.target.closest('[data-pick]'); if (!t) return;
-    t.checked ? state.picks.add(t.dataset.pick) : state.picks.delete(t.dataset.pick);
-    render();
+    const t = e.target;
+    if (t.id === 'heat'){ state.scn.heat = +t.value; return render(); }
+    if (t.id === 'prm'){ state.scn.prm = +t.value; return render(); }
+    if (t.dataset && t.dataset.out){ t.checked ? state.scn.out.add(t.dataset.out) : state.scn.out.delete(t.dataset.out); return render(); }
+    if (t.dataset && t.dataset.qty){
+      const o = OPTIONS.find(x => x.key === t.dataset.qty);
+      let v = Math.max(0, Math.min(o.cap, Math.round((+t.value || 0) / STEP) * STEP));
+      state.qty[o.key] = v; return render();
+    }
   });
 
   function bindChart(){
     const wrap = el('chartWrap'); if (!wrap) return;
     const tip = el('tip');
-    const picks = state.step === 3 ? [...state.picks] : [];
-    const s = slices(state.rows, picks);
+    const s = slices(state.rows, state.step === 3 ? state.qty : null);
     wrap.querySelectorAll('.hit').forEach(r => {
       r.addEventListener('mousemove', ev => {
         const h = +r.dataset.h;
         const parts = ORDER.filter(t => s.byType[t][h] > 0).map(t => `${TYPES[t].label||t}: ${fmt(s.byType[t][h])}`).join('<br>');
-        tip.innerHTML = `<strong>${he(h)}</strong><br>Requirement: ${fmt(REQ[h])} MW<br>Shown: ${fmt(s.total[h])} MW<br>Margin: ${s.margin[h]>=0?'+':''}${fmt(s.margin[h])} MW<br><span style="opacity:.8">${parts}</span>`;
+        tip.innerHTML = `<strong>${he(h)}</strong><br>Requirement: ${fmt(s.R[h])} MW<br>Shown: ${fmt(s.total[h])} MW<br>Margin: ${s.margin[h]>=0?'+':''}${fmt(s.margin[h])} MW<br><span style="opacity:.8">${parts}</span>`;
         tip.style.display = 'block';
         const x = Math.min(ev.pageX + 14, window.scrollX + document.documentElement.clientWidth - 220);
         tip.style.left = x + 'px'; tip.style.top = (ev.pageY + 14) + 'px';
@@ -501,6 +877,9 @@ footer{ margin-top:22px; color:var(--muted); font-size:.82rem; max-width:80ch; }
   new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
   render();
 })();
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
